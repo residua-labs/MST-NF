@@ -49,6 +49,7 @@ import MSTNF.algorithms.MSTNFIndexedRelationalHopMWE
 import MSTNF.algorithms.MSTNFModelRunPassageMWE
 import MSTNF.algorithms.MSTNFIndexedStepShapeMWE
 import MSTNF.algorithms.MSTNFIndexedLegacyMWE
+import MSTNF.Layers
 
 #print axioms MSTNFObject.exact_iff_empty_residues
 #print axioms MSTNFObject.exact_iff_sound_and_complete
@@ -468,3 +469,22 @@ import MSTNF.algorithms.MSTNFIndexedLegacyMWE
 #print axioms NfCompose.Indexed.relHopAt_indexed_iff
 #print axioms NfCompose.Indexed.relHopCorrect_indexed_raw
 #print axioms NfCompose.relHopOn_seq_indexed
+#print axioms NfCompose.GraphLayer.Carrier.checkLogicalIdentity_iff
+#print axioms NfCompose.GraphLayer.LogicalCarrier.admitted_eq
+#print axioms NfCompose.GraphLayer.admissionCause_sound
+#print axioms MSTNF.ComponentIdentity.structureId_eq_iff
+#print axioms MSTNF.ComponentIdentity.evaluationRequest_eq_iff
+#print axioms MSTNF.ComponentIdentity.shared_port_observation
+#print axioms NfCompose.GraphLayer.boolean_carrier_least_fixed_point
+#print axioms NfCompose.GraphLayer.carrier_component_exact
+#print axioms MSTNF.Boolean.WithdrawalHistory.prefixes_exact
+#print axioms MSTNF.Boolean.RankedCheck.positive_complete
+#print axioms MSTNF.Boolean.ScopedSelectedNegative.check_sound
+#print axioms MSTNF.Boolean.ScopedSelectedNegative.check_complete
+#print axioms NfCompose.GraphLayer.carrier_checked_minplus_exists
+#print axioms NfCompose.GraphLayer.carrier_checked_weighted_dag_bound
+#print axioms Round2.Weighted.Span.wStep_eq_step
+#print axioms Round2.Weighted.Span.ranked_least
+#print axioms NfCompose.GraphLayer.carrier_checked_provenance_bound
+#print axioms Round2.Layer2.stable_union_least_joint
+#print axioms MSTNF.Boolean.WithdrawalSubscriptions.step_equal_value_refreshes

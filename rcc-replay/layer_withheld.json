@@ -1,0 +1,532 @@
+{
+  "note": "Withhold the profile producer in each layer, retaining all other obligations and evidence.",
+  "axiom_policy": "strict",
+  "milestones": [
+    {
+      "release": "L1",
+      "work_packages": [
+        {
+          "id": "L1-identity",
+          "acceptance": "Logical node bindings and admitted rule identity preserve checked logical classes.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.Carrier.checkLogicalIdentity_iff"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.LogicalCarrier.node_value_eq"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.LogicalCarrier.admitted_eq"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.emitted_port_order"
+            }
+          ]
+        },
+        {
+          "id": "L1-admission",
+          "acceptance": "Every admitted occurrence passes its witness and head-class checks. Each reported refusal names an actual failed premise, and no cause is equivalent to admission.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.emitted_is_checked"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.mem_admissionCauses_iff"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.admissionCause_sound"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCore",
+              "name": "NfCompose.GraphLayer.mem_edges_iff_admissionCauses_eq_nil"
+            }
+          ]
+        },
+        {
+          "id": "L1-edge-model",
+          "acceptance": "The witnessed-edge execution model satisfies the four-role profile for a profiled Layer 0 witness model and a checker on logical edge keys.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphExecModel",
+              "name": "NfCompose.GraphLayer.graphEdgeExecModel_hasMSTNFProfile"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphExecModel",
+              "name": "NfCompose.GraphLayer.LogicalCarrier.graphEdgeModel_eval"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphExecModel",
+              "name": "NfCompose.GraphLayer.graphEdge_quotient_control"
+            }
+          ]
+        },
+        {
+          "id": "L1-graph-model",
+          "acceptance": "Whole-graph execution factors through ordered logical keys and distinct ports. The report preserves per-occurrence diagnostics; repeated logical ports reject.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphConstructionExecModel",
+              "name": "NfCompose.GraphLayer.GraphInput.rawReport_eq"
+            },
+            {
+              "kind": "gap",
+              "name": "NfCompose.GraphLayer.graphConstructionModel_hasMSTNFProfile.withheld"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphConstructionExecModel",
+              "name": "NfCompose.GraphLayer.GraphInput.carrier_logical_identity"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphConstructionExecModel",
+              "name": "NfCompose.GraphLayer.graphConstruction_refusal_iff"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphConstructionExecModel",
+              "name": "NfCompose.GraphLayer.mixed_graph_report"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphConstructionExecModel",
+              "name": "NfCompose.GraphLayer.duplicate_port_refusal"
+            }
+          ]
+        },
+        {
+          "id": "L1-weighted-passage",
+          "acceptance": "Layer 2 weights are assigned to logical edge keys and ordered rule occurrences remain observable across the passage.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphWeightedQuotient",
+              "name": "NfCompose.GraphLayer.LogicalCarrier.quotientWeightedRules_congr"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphWeightedQuotient",
+              "name": "NfCompose.GraphLayer.WeightedQuotientControl.repeated_rules_preserved"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphWeightedQuotient",
+              "name": "NfCompose.GraphLayer.WeightedQuotientControl.rawWeightedRules_ne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "release": "L2",
+      "work_packages": [
+        {
+          "id": "L2-weighted-model",
+          "acceptance": "Weighted execution checks the logical graph, full seed and requested round. The actual checker agrees with the profiled model, returns a least fixed point on success and reports instability on refusal.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphEvaluationExecModel",
+              "name": "NfCompose.GraphLayer.GraphEvaluationInput.key_eq"
+            },
+            {
+              "kind": "gap",
+              "name": "NfCompose.GraphLayer.GraphEvaluation.model_hasMSTNFProfile.withheld"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphEvaluationExecModel",
+              "name": "NfCompose.GraphLayer.GraphEvaluation.agrees_with_checked_evaluation"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphEvaluationExecModel",
+              "name": "NfCompose.GraphLayer.GraphEvaluation.same_key_same_result"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphEvaluationExecModel",
+              "name": "NfCompose.GraphLayer.GraphEvaluation.representative_is_least"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphEvaluationExecModel",
+              "name": "NfCompose.GraphLayer.GraphEvaluation.refusal_means_unstable_at_round"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WeightedChecked",
+              "name": "Round2.Layer2.checkedWeightedRound_unique"
+            }
+          ]
+        },
+        {
+          "id": "L2-provenance-model",
+          "acceptance": "Finite-token row representation is identified by semantic support. The raw checker factors through that quotient. The profiled model produces least denotation or exposes instability at the requested round.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ProvenanceChecked",
+              "name": "Round2.Layer2.canonicalRows_eq_iff"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ProvenanceChecked",
+              "name": "Round2.Layer2.checkedProvenanceRound_unique"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphProvenanceExecModel",
+              "name": "NfCompose.GraphLayer.GraphProvenanceEvaluation.rawCheck_factors"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphProvenanceExecModel",
+              "name": "NfCompose.GraphLayer.GraphProvenanceEvaluation.model_hasMSTNFProfile"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphProvenanceExecModel",
+              "name": "NfCompose.GraphLayer.GraphProvenanceEvaluation.same_key_same_result"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphProvenanceExecModel",
+              "name": "NfCompose.GraphLayer.GraphProvenanceEvaluation.representative_is_least"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphProvenanceExecModel",
+              "name": "NfCompose.GraphLayer.GraphProvenanceEvaluation.refusal_means_unstable_at_round"
+            }
+          ]
+        },
+        {
+          "id": "L2-boolean-bound",
+          "acceptance": "Finite Boolean Horn closure reaches a stable unique least model at the finite-height bound.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Layer2",
+              "name": "Round2.Layer2.boolean_bound_exact"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Layer2",
+              "name": "Round2.Layer2.boolean_bound_stable"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Layer2",
+              "name": "Round2.Layer2.boolean_bound_least"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Layer2",
+              "name": "Round2.Layer2.boolean_bound_unique"
+            }
+          ]
+        },
+        {
+          "id": "L2-min-plus-bound",
+          "acceptance": "Nonnegative min-plus, with Option Nat costs, eventually reaches a fixed point.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Hyper.WeightedConvergence",
+              "name": "Round2.Weighted.minplus_eventually_fixed"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WeightedChecked",
+              "name": "Round2.Layer2.checkedMinPlusRound_exists"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCheckedWeighted",
+              "name": "NfCompose.GraphLayer.carrier_checked_minplus_exists"
+            }
+          ]
+        },
+        {
+          "id": "L2-max-plus-bound",
+          "acceptance": "The supplied strict finite rank gives a bound for DAGs including max-plus. A positive cycle excludes unrestricted max-plus stability.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Hyper.WeightedConvergence",
+              "name": "Round2.Weighted.weighted_dag_fixed"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WeightedChecked",
+              "name": "Round2.Layer2.checkedWeightedRound_dag_bound"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Hyper.Semiring",
+              "name": "Round2.Weighted.positive_cycle_never_fixed"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerCheckedWeighted",
+              "name": "NfCompose.GraphLayer.carrier_checked_weighted_dag_bound"
+            }
+          ]
+        },
+        {
+          "id": "L2-provenance-bound",
+          "acceptance": "Finite-token provenance reaches a stable denotation by n * 2^k and the checked round yields an answer.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ProvenanceChecked",
+              "name": "Round2.Layer2.provenance_rows_bound_fixed"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ProvenanceChecked",
+              "name": "Round2.Layer2.checkedProvenanceRound_bound"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerProvenance",
+              "name": "NfCompose.GraphLayer.carrier_checked_provenance_bound"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerProvenance",
+              "name": "NfCompose.GraphLayer.carrier_checked_provenance_least"
+            }
+          ]
+        },
+        {
+          "id": "L2-union",
+          "acceptance": "With a common seed, idempotent addition and a stable merged iteration, the result is the unique joint least solution.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Layer2Union",
+              "name": "Round2.Layer2.union_prefixed_iff_parts"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Layer2Union",
+              "name": "Round2.Layer2.stable_union_least_joint"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Layer2Union",
+              "name": "Round2.Layer2.jointLeast_unique"
+            }
+          ]
+        },
+        {
+          "id": "L2-views",
+          "acceptance": "A change between finite observed views applies exactly against its checked prior view; certified answers give a unique projected view change.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WeightedView",
+              "name": "Round2.Layer2.checkedApplyViewChange_exact"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WeightedView",
+              "name": "Round2.Layer2.checkedApplyViewChange_some_iff"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WeightedView",
+              "name": "Round2.Layer2.certified_viewChange_unique"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.TraceSubscriptions",
+              "name": "MSTNF.Boolean.TraceSubscriptions.Readers.equal_value_refreshes_trace"
+            }
+          ]
+        },
+        {
+          "id": "L2-checked-components",
+          "acceptance": "For an accepted complete SCC schedule the labels are exact and solving the original AND rules gives the global least model.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.SCCScheduleBridge",
+              "name": "MSTNF.Boolean.SCCScheduleBridge.accepted_scc_exact_forest"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.SCCScheduleBridge",
+              "name": "MSTNF.Boolean.SCCScheduleBridge.accepted_order_forest"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.SCCScheduleBridge",
+              "name": "MSTNF.Boolean.SCCScheduleBridge.accepted_least_model"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ComponentSolve",
+              "name": "MSTNF.Boolean.ComponentSolve.accepted_equals_least"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerComponent",
+              "name": "NfCompose.GraphLayer.carrier_component_exact"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Graph.GraphLayerComponent",
+              "name": "NfCompose.GraphLayer.carrier_component_least"
+            }
+          ]
+        },
+        {
+          "id": "L2-component-identity",
+          "acceptance": "Component structure is invariant to enumeration. The request identifies reads and semantics, and a shared logical port keeps its observation.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ComponentIdentity",
+              "name": "MSTNF.ComponentIdentity.structureId_eq_iff"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ComponentIdentity",
+              "name": "MSTNF.ComponentIdentity.evaluationRequest_eq_iff"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ComponentIdentity",
+              "name": "MSTNF.ComponentIdentity.shared_port_observation"
+            }
+          ]
+        },
+        {
+          "id": "L2-withdrawal",
+          "acceptance": "With the exact previous state on fixed rules, seed withdrawal agrees with fresh closure, including checked histories.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.SeedWithdrawal",
+              "name": "MSTNF.Boolean.SeedWithdrawal.withdraw_equals_fresh"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.Materialize",
+              "name": "MSTNF.Boolean.Materialize.removeSeeds_exact"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WithdrawalHistory",
+              "name": "MSTNF.Boolean.WithdrawalHistory.prefixes_exact"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WithdrawalSubscriptions",
+              "name": "MSTNF.Boolean.WithdrawalSubscriptions.step_exact"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.WithdrawalSubscriptions",
+              "name": "MSTNF.Boolean.WithdrawalSubscriptions.step_equal_value_refreshes"
+            }
+          ]
+        },
+        {
+          "id": "L2-certificates",
+          "acceptance": "Positive certificates characterize truth. Scoped negative certificates are sound and complete within the checked selection and read coverage.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Hyper.Certificate",
+              "name": "Round2.Hypergraph.checker_sound_complete"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ScopedSelectedNegative",
+              "name": "MSTNF.Boolean.ScopedSelectedNegative.check_sound"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ScopedSelectedNegative",
+              "name": "MSTNF.Boolean.ScopedSelectedNegative.check_complete"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ScopedSelectedNegative",
+              "name": "MSTNF.Boolean.ScopedSelectedNegative.omitted_rule_refused"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.ScopedSelectedNegative",
+              "name": "MSTNF.Boolean.ScopedSelectedNegative.omitted_seed_refused"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.RankedCheck",
+              "name": "MSTNF.Boolean.RankedCheck.checkCanonical_sound"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.RankedCheck",
+              "name": "MSTNF.Boolean.RankedCheck.checkCanonical_complete"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.RankedCheck",
+              "name": "MSTNF.Boolean.RankedCheck.positive_admitted_sound"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Boolean.RankedCheck",
+              "name": "MSTNF.Boolean.RankedCheck.positive_complete"
+            }
+          ]
+        },
+        {
+          "id": "L2-span",
+          "acceptance": "Unary max-plus rules implement the parallel-predecessor recurrence; a bounded rank gives the least span solution.",
+          "evidence": [
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Hyper.WeightedSpan",
+              "name": "Round2.Weighted.Span.wStep_eq_step"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Hyper.WeightedSpan",
+              "name": "Round2.Weighted.Span.ranked_least"
+            },
+            {
+              "kind": "theorem",
+              "module": "MSTNF.Layers.Hyper.WeightedSpan",
+              "name": "Round2.Weighted.Span.parallel_predecessors_span"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)
+Checking MSTNF.algorithms.MSTNecessityExecModelMWE
+Checking MSTNF.algorithms.MSTNFCompositionBasicMWE
+Checking MSTNF.algorithms.MSTNFCompositionProdMWE
+Checking MSTNF.Layers.Graph.Capabilities
+Checking MSTNF.Layers.Hyper.Iteration
+Checking MSTNF.Layers.Hyper.Hypergraph
+Checking MSTNF.Layers.Hyper.AdmissionRule
+Checking MSTNF.Layers.Graph.GraphLayerCore
+Checking MSTNF.Layers.Hyper.Delta
+Checking MSTNF.Layers.Hyper.DemandBatch
+Checking MSTNF.Layers.Hyper.Certificate
+Checking MSTNF.Layers.Hyper.Semiring
+Checking MSTNF.Layers.Hyper.FiniteHeight
+Checking MSTNF.Layers.Hyper.HyperExamples
+Checking MSTNF.Layers.Hyper.BooleanSemiring
+Checking MSTNF.Layers.Hyper.Provenance
+Checking MSTNF.Layers.Boolean.Layer2
+Checking MSTNF.Layers.Boolean.Layer2Union
+Checking MSTNF.Layers.Boolean.WeightedView
+Checking MSTNF.Layers.Graph.GraphLayerSemiring
+Checking MSTNF.Layers.Compat.FiniteArrayLaws
+MSTNF/Layers/Compat/FiniteArrayLaws.lean:17:52: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking MSTNF.Layers.Boolean.BooleanTable
+Checking MSTNF.Layers.Boolean.ComponentSolve
+Checking MSTNF.Layers.Graph.GraphLayerComponent
+MSTNF/Layers/Graph/GraphLayerComponent.lean:32:6: warning: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking MSTNF.Layers.Hyper.WeightedConvergence
+Checking MSTNF.Layers.Boolean.WeightedChecked
+MSTNF/Layers/Boolean/WeightedChecked.lean:47:8: warning: try 'simp at accepted' instead of 'simpa using accepted'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking MSTNF.Layers.Graph.GraphLayerCheckedWeighted
+Checking MSTNF.Layers.Boolean.ProvenanceChecked
+MSTNF/Layers/Boolean/ProvenanceChecked.lean:203:8: warning: try 'simp at accepted' instead of 'simpa using accepted'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+Checking MSTNF.Layers.Graph.GraphLayerProvenance
+Checking MSTNF.Layers.Hyper.WeightedSpan
+Checking MSTNF.Layers.Boolean.NamedCone
+Checking MSTNF.Layers.Boolean.NamedSCC
+Checking MSTNF.Layers.Boolean.NamedSCCForest
+Checking MSTNF.Layers.Boolean.SCCScheduleBridge
+Checking MSTNF.Layers.Boolean.SCCScheduleProducer
+MSTNF/Layers/Boolean/SCCScheduleProducer.lean:116:5: warning: unused variable `accepted`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Checking MSTNF.Layers.Boolean.SeedWithdrawal
+Checking MSTNF.Layers.Boolean.Materialize
+Checking MSTNF.Layers.Boolean.WithdrawalHistory
+Checking MSTNF.Layers.Boolean.SelectedSCC
+Checking MSTNF.Layers.Boolean.TraceSubscriptions
+Checking MSTNF.Layers.Boolean.WithdrawalSubscriptions
+Checking MSTNF.Layers.Boolean.RankedSelection
+Checking MSTNF.Layers.Boolean.RankedCheck
+Checking MSTNF.Layers.Boolean.NegativeGraphCheck
+Checking MSTNF.Layers.Boolean.ScopedSelectedNegative
+Checking MSTNF.Layers.Boolean.ComponentLaws
+Checking MSTNF.Layers.Boolean.SupportProjection
+Checking MSTNF.Layers.Boolean.ComponentIdentity
+Checking MSTNF.Layers.Graph.GraphExecModel
+Checking MSTNF.Layers.Graph.GraphConstructionExecModel
+Checking MSTNF.Layers.Graph.GraphWeightedQuotient
+Checking MSTNF.Layers.Boolean.FixedPointExecModel
+Checking MSTNF.Layers.Graph.GraphEvaluationExecModel
+Checking MSTNF.Layers.Graph.GraphProvenanceExecModel
+Checking MSTNF.Layers.Boolean.SCCScheduleExistence
+Checking MSTNF.Layers.Graph.GraphConstructionEvaluation
+Checking MSTNF.Layers
+LAYER_AXIOM_AUDIT_OK modules=54 theorems=1180
+LAYER_BUILD_OK inputs=57

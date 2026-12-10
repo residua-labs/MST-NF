@@ -53,7 +53,45 @@ Two research positions sit next to this and are not theorems of this repository:
 
 ## What is proved, and where to read more
 
-Each statement named above resolves to a Lean 4 theorem in this repository (`evidence/claims_check.txt`); axioms and scope are under *Intents* and *What this does NOT claim*. The full argument, with every theorem named and the questions a skeptic would ask, is in [`docs/RATIONALE.md`](docs/RATIONALE.md).
+### Finite hypergraph layers
+
+Import `MSTNF.Layers` for the abstract graph and fixed-point theory. Layer 1
+uses `LogicalCarrier` to give each node class `q` one public port and require
+consistent admission for candidate occurrences with the same edge `q`.
+An edge retains its ordered premise occurrences and its witness. The refusal
+theorems state which check or class premise failed.
+The edge and whole-graph construction models satisfy `hasMSTNFProfile`.
+Their quotient preserves the ordered logical edge keys and port bindings.
+The graph representative retains admitted edges and per-candidate diagnostic
+causes. Duplicate logical ports give a typed graph refusal.
+
+Layer 2 defines the ground-semiring iteration, least fixed points, union, and
+projected views. Boolean closure is finite and admits a checked SCC
+decomposition, exact withdrawal maintenance, and positive and scoped
+negative certificates. Weighted convergence covers the stated domains:
+nonnegative min-plus, max-plus on ranked acyclic graphs, and finite-token
+provenance. Unary predecessor rules specialize the max-plus engine to
+parallel span. Projected cutoff preserves the reader's observation, while
+a reevaluation refreshes its read dependencies.
+
+The checked evaluation models also satisfy `hasMSTNFProfile`. Edge weights
+depend on logical edge keys. Each model fixes its algebra and step
+semantics, and its quotient binds the admitted rules, seeds and round.
+An accepted representative denotes the least fixed point. A refusal records
+instability at the requested round. The finite-provenance model identifies
+row lists by the monomials they contain.
+
+Component structure ignores the enumeration order of members and rules.
+The evaluation request also identifies the reads, algebra, semantics and
+parameters. Exported ports use the member's logical name across splits and
+merges.
+
+The interfaces take finite logical inputs and their proof hypotheses.
+Accounts of stored bytes, execution provenance, and correctness of a
+project's own inputs belong to that project's instance. The layer theorems
+have a separate audit in `evidence/layer_check.txt`.
+
+Each statement registered under *Intents* resolves to a Lean 4 theorem in this repository (`evidence/claims_check.txt`); axioms and scope are under *Intents* and *What this does NOT claim*. The full argument, with every theorem named and the questions a skeptic would ask, is in [`docs/RATIONALE.md`](docs/RATIONALE.md).
 
 Three questions about the founding requirement itself remain open, and are not claimed:
 - whether an automated run from the requirement alone reproduces the same normal form;
@@ -68,10 +106,11 @@ MST-NF describes a decision system by four structural roles: a quotient **q**, a
 
 ## What is in the repository
 
-47 modules (counts of theorems and definitions: `evidence/axiom_audit.txt`):
+112 theory modules, including 52 for the finite hypergraph layers.
 
 | Directory | Contents |
 |---|---|
+| `MSTNF/Layers/` | logical hypergraphs and admission, semiring fixed points, checked Boolean certificates and updates, and logical component identities |
 | `MSTNF/l1/`, `MSTNF/methodology/` | the generic residue skeleton and residue-exhaustion schema (set level) |
 | `MSTNF/core/` | the MST-NF core object (set form, `CoreObject`, `Sound/Complete/Exact`) and the **authorization bridge** relating the predicate form to the set form |
 | `MSTNFDefsPred/` | the zero-import, Mathlib-free predicate form of the core object (a vendorable projection; its faithfulness is certified by the bridge) |
@@ -169,12 +208,13 @@ Source: `evidence/intent_axioms.txt` (`lake env lean scripts/PrintAxioms.lean`) 
 ## Trust boundary
 
 * **Toolchain:** `leanprover/lean4:v4.14.0` and Mathlib `v4.14.0` (rev `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`, pinned in `lake-manifest.json`). `MSTNFDefsPred` imports nothing.
-* **Axiom profile** (`scripts/AxiomAudit.lean` over all 1712 theorems, `evidence/axiom_audit.txt`): no user `axiom` declaration, no `sorry`, no `native_decide` (`Lean.ofReduceBool`); 1166 theorems use no axiom, 332 use `propext`, 148 use `propext` and `Quot.sound`, 19 use `Quot.sound`, and **47 use `Classical.choice`** (44 with `propext` and `Quot.sound`, 2 alone, 1 with `Quot.sound`); none of the composition, hop, recursion, resource-adequacy, relational-hop, forward/backward, runtime-refinement, observation or indexed-run modules uses `Classical.choice` (`evidence/axiom_audit.txt`).
+* **Axiom profile** (`scripts/AxiomAudit.lean` over all 2668 theorems in the recorded audit, `evidence/axiom_audit.txt`): no user `axiom` declaration, no `sorry`, no `native_decide` (`Lean.ofReduceBool`); 1503 theorems use no axiom, 530 use `propext`, 548 use `propext` and `Quot.sound`, 40 use `Quot.sound`, and **47 use `Classical.choice`** (44 with `propext` and `Quot.sound`, 2 alone, 1 with `Quot.sound`); none of the composition, hop, recursion, resource-adequacy, relational-hop, forward/backward, runtime-refinement, observation, indexed-run or finite hypergraph layer modules uses `Classical.choice` (`evidence/axiom_audit.txt`).
 * **`native_decide`:** none in this repository. The development source of `MSTNFConcreteAbstractEquivMWE` originally used `native_decide` for three bridge theorems; the development repository now uses `decide`, so the kernel checks them, statements unchanged (`evidence/native_decide.txt`).
 * **Kernel re-checks** (`evidence/`):
   * `lean4checker` (tag `v4.14.0`, commit `bee437b`) replays every constant of each of the 27 modules of release 1.0 into a fresh environment with the Lean kernel: **27/27 pass** (`evidence/kernel_replay_per_module.txt`). The modules added since then (`MSTNF/r2/`, `MSTNFFiniteInstanceMWE`, the composition, hop, recursion, resource-adequacy, relational-hop, forward/backward, runtime-refinement, observation and indexed-run modules) are checked by the Lean kernel when built (`lake build`, or the per-module compilation recorded in `evidence/build.txt`) and are not in these replays or in the Nanoda export. `--fresh` replays (all imported constants, Mathlib included, into an empty environment) of `MSTNFConcreteAbstractEquivMWE`, `MSTNFT1BridgeClosureMWE`, `MSTNF3Form4FormEquivMWE` exit 0. The `--fresh` replay of `MSTNF3FormOmegaForcedProbeMWE` (which imports all of `Mathlib.Tactic`) aborts with a kernel deterministic timeout, a resource limit and not a type error; the per-module replay and the Nanoda check of that module pass. This uses the *same* kernel; it detects environment tampering and non-replayable declarations, it is not a second kernel.
   * **Nanoda** (`nanoda_lib` `v0.3.2`, commit `66cca78`), an independent Rust implementation of the kernel, checks an export of the 1077 theorem and definition constants of the 27 modules and all their dependencies: **`Checked 3908 declarations with no errors`**, with only `propext`, `Classical.choice`, `Quot.sound` permitted (`evidence/nanoda/`). The exporter is `lean4export` (format 2.0.0) with a small patch (qualifying `HashMap`) to compile on Lean 4.14.0.
   * Negative control: the earlier version of `MSTNFConcreteAbstractEquivMWE` (with `native_decide`) is rejected by both tools (`lean4checker`: `unknown declaration …_nativeDecide_1`; Nanoda: `unpermitted axiom "Lean.ofReduceBool"`).
+* **Layer audit** (`scripts/LayersAudit.lean`, `evidence/layer_check.txt`) covers every theorem defined under `MSTNF.Layers` and permits only `propext` and `Quot.sound`.
 * **Claims gate** (`evidence/CLAIMS.json`, `evidence/rcc/claims_*`): the registry lists the property sentences of the README and `docs/RATIONALE.md` (English and Chinese) with the theorem each cites, and the checker confirms that every cited theorem exists here with the recorded statement hash and allowed axioms. It does not check that a sentence says no more than its theorem; that review is in `evidence/audit/`. The RCC executable returns **Closed** on the claims graph. An independent review of each claim against its theorem is recorded in `evidence/audit/`. The RCC run and that review cover the claims of release 1.0 (C01–C25); later claims (C26–C49) are checked by `scripts/ClaimsCheck.lean` (`evidence/claims_check.txt`).
 * **RCC closure verdicts on the intents** (`evidence/rcc/`): the intents were also run through the RCC executable over the obligation graph *intent theorem → hypotheses → producers*. Non-vacuity reading (a producer showing the hypothesis is satisfiable): **11/11 Closed**. Strict reading (a producer must be generic): **7 Closed, 4 Await**.
 
@@ -205,6 +245,7 @@ lake exe cache get                # Mathlib oleans (optional; otherwise Mathlib 
 lake build                        # builds MSTNFDefsPred and MSTNF; expect exit 0
 lake env lean scripts/PrintAxioms.lean   # axioms of the intents
 lake env lean scripts/AxiomAudit.lean    # all theorems: user axioms, sorry, native_decide, Classical.choice
+lake env lean scripts/LayersAudit.lean   # the layer theorems use at most propext and Quot.sound
 CLAIMS=evidence/CLAIMS.json lake env lean scripts/ClaimsCheck.lean   # every claim resolves; expect failures = 0
 # kernel replay (same kernel, detects environment tampering):
 git clone --branch v4.14.0 https://github.com/leanprover/lean4checker && (cd lean4checker && lake build)
@@ -217,7 +258,7 @@ sha256sum -c MANIFEST.sha256      # content-addressed manifest
 
 ## Changelog
 
-Every publication is listed in `CHANGELOG.md` (Chinese: `CHANGELOG.zh-CN.md`), newest first, with its commits and claims. Latest, 2026-11-26: indexed relational hops with declared monotone fuel bounds, named refusals and declared passages (claims C56 to C61, 57 theorems).
+Every publication is listed in `CHANGELOG.md` (Chinese: `CHANGELOG.zh-CN.md`), newest first, with its commits and claims. Latest, 2026-12-10: the finite hypergraph layers, layer 1 (logical hypergraphs, admission and typed refusals) and layer 2 (semiring fixed points, checked Boolean certificates and updates), 1152 theorems under `MSTNF.Layers`, with an RCC intent closure over their 5 layer-1 and 13 layer-2 clauses.
 
 ## Provenance
 

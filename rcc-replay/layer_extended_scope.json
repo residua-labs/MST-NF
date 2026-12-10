@@ -1,0 +1,21 @@
+{
+  "note": "Check the stronger unconditional SCC proposition separately from accepted-schedule soundness.",
+  "axiom_policy": "strict",
+  "milestones": [
+    {
+      "release": "L2_SCC_PROPOSER_TOTAL",
+      "work_packages": [
+        {
+          "id": "L2-scc-proposer-total",
+          "acceptance": "For every finite admitted rules list, SCCScheduleProducer.check rules (SCCScheduleProducer.propose rules) = true.",
+          "evidence": [
+            {
+              "kind": "gap",
+              "name": "generic_acceptance_of_tarjan_proposal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

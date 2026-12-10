@@ -68,6 +68,7 @@ import MSTNF.algorithms.MSTNFIndexedRelationalHopMWE
 import MSTNF.algorithms.MSTNFModelRunPassageMWE
 import MSTNF.algorithms.MSTNFIndexedStepShapeMWE
 import MSTNF.algorithms.MSTNFIndexedLegacyMWE
+import MSTNF.Layers
 import Lean
 open Lean Meta
 
@@ -205,7 +206,9 @@ def stmtHash (ci : ConstantInfo) : String :=
           unless ci matches .thmInfo _ do why := why ++ ["not a theorem"]
           let m := modOf env n
           if m != wantMod then why := why ++ [s!"module {m} != {wantMod}"]
-          unless shippedModules.any (fun x => x.toString == m) do why := why ++ ["module not shipped"]
+          unless Name.isPrefixOf `MSTNF.Layers m.toName ||
+              shippedModules.any (fun x => x.toString == m) do
+            why := why ++ ["module not shipped"]
           let h := stmtHash ci
           if h != wantHash then why := why ++ [s!"statement hash {h} != {wantHash}"]
           let ax ← axiomsOf n

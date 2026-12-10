@@ -62,6 +62,7 @@ import MSTNF.algorithms.MSTNFIndexedRelationalHopMWE
 import MSTNF.algorithms.MSTNFModelRunPassageMWE
 import MSTNF.algorithms.MSTNFIndexedStepShapeMWE
 import MSTNF.algorithms.MSTNFIndexedLegacyMWE
+import MSTNF.Layers
 
 open Lean Meta Elab Command
 
@@ -71,6 +72,8 @@ def stdAx : List Name := [`propext, `Classical.choice, `Quot.sound]
   let env ← getEnv
   let modNames : Array Name := #[`MSTNF.algorithms.MSTMinimalityRoleBasisMWE, `MSTNF.algorithms.MSTNF3Form4FormEquivMWE, `MSTNF.algorithms.MSTNF3FormMWE, `MSTNF.algorithms.MSTNF3FormOmegaForcedProbeMWE, `MSTNF.algorithms.MSTNFAlgorithmClassCoverageMWE, `MSTNF.algorithms.MSTNFCanonicalDecompositionMWE, `MSTNF.algorithms.MSTNFCompletenessRepresentationMWE, `MSTNF.algorithms.MSTNFConcreteAbstractEquivMWE, `MSTNF.algorithms.MSTNFExecutionNoFifthRoleMWE, `MSTNF.algorithms.MSTNFKernelConformanceMWE, `MSTNF.algorithms.MSTNFPartitionCompletenessMWE, `MSTNF.algorithms.MSTNFProfileDichotomyMWE, `MSTNF.algorithms.MSTNFQuotientBeforeExecutionNFMWE, `MSTNF.algorithms.MSTNFResidueAbsorptionWellFoundedMWE, `MSTNF.algorithms.MSTNFResidueTypologyMWE, `MSTNF.algorithms.MSTNFRunNFAbstractMWE, `MSTNF.algorithms.MSTNFStructuralAdvantageMWE, `MSTNF.algorithms.MSTNFT1BridgeClosureMWE, `MSTNF.algorithms.MSTNFVSoundnessConformanceMWE, `MSTNF.algorithms.MSTNecessityExecModelMWE, `MSTNF.algorithms.MSTNecessityRoleAblationMWE, `MSTNF.algorithms.MSTNoFifthRoleIntegrationMWE, `MSTNFDefsPred.MSTNFDefsPredMWE, `MSTNF.core.MSTNFObjectMWE, `MSTNF.core.MSTNFPredBridgeMWE, `MSTNF.l1.MSTGenericResidueSkeletonsMWE, `MSTNF.methodology.GenericResidueExhaustionSchemaMWE, `MSTNF.algorithms.MSTNFFiniteInstanceMWE, `MSTNF.r2.Active, `MSTNF.r2.Factorization, `MSTNF.r2.Decision, `MSTNF.r2.Compose, `MSTNF.r2.Finite, `MSTNF.r2.Joint, `MSTNF.r2.PreKey, `MSTNF.r2.Reason, `MSTNF.r2.CedarDedup, `MSTNF.r2.CedarBridge, `MSTNF.algorithms.MSTNFCompositionBasicMWE, `MSTNF.algorithms.MSTNFCompositionSumMWE, `MSTNF.algorithms.MSTNFCompositionSeqMWE, `MSTNF.algorithms.MSTNFCompositionProdMWE, `MSTNF.algorithms.MSTNFCompositionAtMostOneMWE, `MSTNF.algorithms.MSTNFHopMWE, `MSTNF.algorithms.MSTNFHopComposeMWE, `MSTNF.algorithms.MSTNFHopWitnessMWE, `MSTNF.algorithms.MSTNFRecComposeMWE, `MSTNF.algorithms.MSTNFResourceAdequateMWE, `MSTNF.algorithms.MSTNFRelationalHopMWE, `MSTNF.algorithms.MSTNFForwardBackwardMWE, `MSTNF.algorithms.MSTNFRuntimeRefinementMWE, `MSTNF.algorithms.MSTNFObservationMWE, `MSTNF.algorithms.MSTNFObservationHopMWE, `MSTNF.algorithms.MSTNFObservationRuntimeMWE, `MSTNF.algorithms.MSTNFIndexedRunMWE, `MSTNF.algorithms.MSTNFNamedPassageMWE, `MSTNF.algorithms.MSTNFIndexedRelationalHopMWE, `MSTNF.algorithms.MSTNFModelRunPassageMWE, `MSTNF.algorithms.MSTNFIndexedStepShapeMWE, `MSTNF.algorithms.MSTNFIndexedLegacyMWE]
   let mut nThm := 0
+  let modNames := modNames ++
+    env.header.moduleNames.filter (fun name => Name.isPrefixOf `MSTNF.Layers name)
   let mut nDef := 0
   let mut userAx : Array String := #[]
   let mut bad : Array String := #[]

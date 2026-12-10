@@ -2,6 +2,12 @@
 
 Every publication of this repository, newest first. Dates are UTC; each entry names its commits on `main`. Claims refer to `evidence/CLAIMS.json`.
 
+## 2026-12-10: finite hypergraph layers 1 and 2
+One commit on `main`, the one that adds this entry. New modules in `MSTNF/Layers/` (52, imported as `MSTNF.Layers`) and `rcc-replay/`, which replays RCC's intent closure with RCC's modules pinned to upstream `463031b`.
+- Add the abstract hypergraph layer, with a checked logical identity contract and typed admission refusals.
+- Add ground-semiring fixed-point laws, checked Boolean component evaluation and certificates, and component identities and projected views.
+1152 layer theorems using at most `propext` and `Quot.sound` (`evidence/layer_check.txt`); the RCC intent closure covers 5 layer-1 and 13 layer-2 clauses (`evidence/rcc/intent_closure.txt`). No new `Classical.choice`.
+
 ## 2026-11-26: indexed relational hops, named passages, the step-indexed shape
 Commits `9ec3d06`, `3e3a312`. New modules in `MSTNF/algorithms/`: `MSTNFIndexedRunMWE`, `MSTNFNamedPassageMWE`, `MSTNFIndexedRelationalHopMWE`, `MSTNFModelRunPassageMWE`, `MSTNFIndexedStepShapeMWE`, `MSTNFIndexedLegacyMWE`.
 - C56 Indexed runs with declared monotone fuel bounds: the RunRefines contract and its laws.

@@ -1,14 +1,15 @@
 # Evidence
 
-Raw results behind the README. Nothing here is edited by hand; each file is the output of the command in the README's *Reproduce* section or of the tool named below.
+Raw results behind the README. The files record the scope of each run. Nothing here is edited by hand; each file is the output of the command in the README's *Reproduce* section or of the tool named below.
 
 | File | Produced by |
 |---|---|
 | `build.txt` | `lake build` (raw exit, job list) |
 | `axiom_audit.txt` | `lake env lean scripts/AxiomAudit.lean` |
+| `layer_check.txt` | standalone compilation of `MSTNF.Layers` and `scripts/LayersAudit.lean` |
 | `intent_axioms.txt` | `lake env lean scripts/PrintAxioms.lean` |
 | `claims_check.txt` | `CLAIMS=evidence/CLAIMS.json lake env lean scripts/ClaimsCheck.lean` |
-| `CLAIMS.json` | the claims registry: one entry per property sentence of `README.md`, `README.zh-CN.md`, `docs/RATIONALE.md`, `docs/RATIONALE.zh-CN.md`, with theorem names, modules, statement hashes and axioms; English and Chinese sentences share claim ids |
+| `CLAIMS.json` | registered claims C01–C61, with theorem names, modules, statement hashes and axioms; English and Chinese statements share claim ids |
 | `kernel_replay_per_module.txt`, `kernel_replay_fresh.txt` | `lean4checker` |
 | `nanoda/` | export and independent kernel check, with its negative control |
 | `rcc/` | the RCC executable over the intent obligation graph (`intents_*`) and over the claims graph (`claims_*`, with a tampered negative control) |

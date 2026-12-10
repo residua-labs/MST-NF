@@ -2,6 +2,12 @@
 
 本仓库的每一次发布，按时间倒序。日期为 UTC；每条注明它在 `main` 上的提交。声明编号见 `evidence/CLAIMS.json`。
 
+## 2026-12-10：有限超图第 1、2 层
+`main` 上一个提交，即加入本条的那一个。`MSTNF/Layers/` 新增 52 个模块（以 `MSTNF.Layers` 导入），以及 `rcc-replay/`：它重放 RCC 的意图闭合，RCC 的模块固定在上游 `463031b`。
+- 加入抽象超图层，提供可检查的逻辑身份契约和有类型的准入拒绝。
+- 加入基于半环的不动点定理、经过检查的布尔分量求值及证书，以及组件身份与投影视图。
+分层定理 1152 条，至多使用 `propext` 和 `Quot.sound`（`evidence/layer_check.txt`）；RCC 意图闭合覆盖第 1 层 5 条、第 2 层 13 条条款（`evidence/rcc/intent_closure.txt`）。没有新增 `Classical.choice`。
+
 ## 2026-11-26：索引关系 hop、具名通路、步数索引形状
 提交 `9ec3d06`、`3e3a312`。`MSTNF/algorithms/` 新增模块：`MSTNFIndexedRunMWE`、`MSTNFNamedPassageMWE`、`MSTNFIndexedRelationalHopMWE`、`MSTNFModelRunPassageMWE`、`MSTNFIndexedStepShapeMWE`、`MSTNFIndexedLegacyMWE`。
 - C56 带声明式单调 fuel 上界的索引运行：RunRefines 契约及其定律。
