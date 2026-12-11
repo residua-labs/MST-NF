@@ -2,16 +2,37 @@
 
 Every publication of this repository, newest first. Dates are UTC; each entry names its commits on `main`. Claims refer to `evidence/CLAIMS.json`.
 
-## 2026-12-11 — Layer 3 instance theory
+## 2026-12-11 · Layer 3 instance theory
 
-Adds the instance contract, the instantiation and composition laws, and the laws for read traces, subscriptions, refusals and recovery.
-The [RCC replay](evidence/rcc/instance_intent_closure.txt) covers all 25 clauses across layers 1–3, including the seven generic instance clauses. The [instance audit](evidence/rcc/instance_axiom_audit.txt) checked 221 theorems and permits only `propext` and `Quot.sound`. RCC is pinned to `463031b4e885`.
+### Added
 
-## 2026-12-10: finite hypergraph layers 1 and 2
-One commit on `main`, the one that adds this entry. New modules in `MSTNF/Layers/` (52, imported as `MSTNF.Layers`) and `rcc-replay/`, which replays RCC's intent closure with RCC's modules pinned to upstream `463031b`.
-- Add the abstract hypergraph layer, with a checked logical identity contract and typed admission refusals.
-- Add ground-semiring fixed-point laws, checked Boolean component evaluation and certificates, and component identities and projected views.
-1152 layer theorems using at most `propext` and `Quot.sound` (`evidence/layer_check.txt`); the RCC intent closure covers 5 layer-1 and 13 layer-2 clauses (`evidence/rcc/intent_closure.txt`). No new `Classical.choice`.
+- A generic contract for interpreting project inputs as a finite graph and a fixed-point request, with a check that compares a producer's observation with the reference on the same input.
+- Laws for source binding, instantiation and cross-instance composition. The subscription laws use actual read traces. The outcome laws preserve named refusals and distinguish successful recovery.
+
+### Changed
+
+- The public `MSTNF.Layers` import now exposes the instance interfaces alongside the graph and fixed-point theory. Projects supply their own interpretation, binding and producer conformance. [Layered theory overview](docs/LAYERS.md)
+
+### Evidence
+
+- The RCC replay passed the 5 Layer 1, 13 Layer 2 and 7 Layer 3 clauses, together with the instance conformance controls. It uses the independent RCC revision `463031b4e885`. [Replay receipt](evidence/rcc/instance_intent_closure.txt) · [Upstream pin](rcc-replay/RCC/UPSTREAM)
+- The layer audit covered 57 modules and 1,327 theorems. The targeted instance and replay audit covered 221 theorems in five modules. Both allow only `propext` and `Quot.sound`. [Scoped audits](evidence/rcc/instance_axiom_audit.txt)
+- The full build succeeded. The repository audit covered 117 modules and 2,780 theorems, and all 492 claims check entries passed. [Build](evidence/build.txt) · [Repository audit](evidence/axiom_audit.txt) · [Claims check](evidence/claims_check.txt)
+
+## 2026-12-10 · Finite hypergraph and fixed-point theory
+
+### Added
+
+- Layer 1 defines finite logical graphs, witnessed rule admission, typed refusal and a quotient that preserves admitted rules for evaluation.
+- Layer 2 defines ground-semiring iteration and least fixed points. It adds checked Boolean component evaluation and certificates, exact seed withdrawal, and convergence and view laws for the stated weighted domains.
+
+### Changed
+
+- `MSTNF.Layers` exposes the finite graph and fixed-point interfaces through one import. Their graph construction and evaluation models satisfy the shared execution profile. [Layered theory overview](docs/LAYERS.md)
+
+### Evidence
+
+- The initial layer audit covered 52 modules and 1,152 theorems, using at most `propext` and `Quot.sound`. The RCC replay covered 5 Layer 1 and 13 Layer 2 clauses. [Layer audit](evidence/layer_check.txt) · [Replay receipt](evidence/rcc/intent_closure.txt)
 
 ## 2026-11-26: indexed relational hops, named passages, the step-indexed shape
 Commits `9ec3d06`, `3e3a312`. New modules in `MSTNF/algorithms/`: `MSTNFIndexedRunMWE`, `MSTNFNamedPassageMWE`, `MSTNFIndexedRelationalHopMWE`, `MSTNFModelRunPassageMWE`, `MSTNFIndexedStepShapeMWE`, `MSTNFIndexedLegacyMWE`.

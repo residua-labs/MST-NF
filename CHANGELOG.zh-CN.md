@@ -4,14 +4,35 @@
 
 ## 2026-12-11 · 第 3 层实例理论
 
-加入实例契约、实例化与复合定律，以及读取轨迹、订阅、具名拒绝和恢复的定律。
-[RCC 回放](evidence/rcc/instance_intent_closure.txt)覆盖三层共 25 项条款，其中 7 项属于通用实例理论。[实例审计](evidence/rcc/instance_axiom_audit.txt)检查了 221 条定理，只允许 `propext` 与 `Quot.sound`。RCC 固定在 `463031b4e885`。
+### 新增
 
-## 2026-12-10：有限超图第 1、2 层
-`main` 上一个提交，即加入本条的那一个。`MSTNF/Layers/` 新增 52 个模块（以 `MSTNF.Layers` 导入），以及 `rcc-replay/`：它重放 RCC 的意图闭合，RCC 的模块固定在上游 `463031b`。
-- 加入抽象超图层，提供可检查的逻辑身份契约和有类型的准入拒绝。
-- 加入基于半环的不动点定理、经过检查的布尔分量求值及证书，以及组件身份与投影视图。
-分层定理 1152 条，至多使用 `propext` 和 `Quot.sound`（`evidence/layer_check.txt`）；RCC 意图闭合覆盖第 1 层 5 条、第 2 层 13 条条款（`evidence/rcc/intent_closure.txt`）。没有新增 `Classical.choice`。
+- 将项目输入解释为有限图和不动点请求的通用契约，并在同一输入上比较生产器观察与参考结果。
+- 源绑定、实例化和跨实例复合定律。订阅定律使用实际读取轨迹。结果定律保持具名拒绝，并区分成功恢复。
+
+### 变更
+
+- 公共入口 `MSTNF.Layers` 现同时提供实例接口、超图和不动点理论。各项目提供自己的解释、绑定及生产器一致性证明。[分层理论简述](docs/LAYERS.zh-CN.md)
+
+### 证据
+
+- RCC 回放通过第 1 层 5 项、第 2 层 13 项、第 3 层 7 项条款，实例一致性对照也通过检查。回放使用独立 RCC 的 `463031b4e885` 版本。[回放回执](evidence/rcc/instance_intent_closure.txt) · [上游固定记录](rcc-replay/RCC/UPSTREAM)
+- 分层审计覆盖 57 个模块中的 1,327 条定理。实例和回放专项审计覆盖 5 个模块中的 221 条定理。两项审计只允许 `propext` 和 `Quot.sound`。[专项审计](evidence/rcc/instance_axiom_audit.txt)
+- 全仓构建通过。全仓公理审计覆盖 117 个模块中的 2,780 条定理，断言检查的 492 个条目全部通过。[构建](evidence/build.txt) · [全仓审计](evidence/axiom_audit.txt) · [断言检查](evidence/claims_check.txt)
+
+## 2026-12-10 · 有限超图与不动点理论
+
+### 新增
+
+- 第 1 层定义有限逻辑图、带见证的规则准入、有类型的拒绝，以及对求值保持准入规则的商。
+- 第 2 层定义基底半环迭代和最小不动点。新增经过检查的布尔分量求值和证书、精确的种子撤回，以及所述加权定义域上的收敛与视图定律。
+
+### 变更
+
+- `MSTNF.Layers` 通过同一入口提供有限超图和不动点接口。图构造与求值模型满足共同的执行条件。[分层理论简述](docs/LAYERS.zh-CN.md)
+
+### 证据
+
+- 首次分层审计覆盖 52 个模块中的 1,152 条定理，至多使用 `propext` 和 `Quot.sound`。RCC 回放覆盖第 1 层 5 项和第 2 层 13 项条款。[分层审计](evidence/layer_check.txt) · [回放回执](evidence/rcc/intent_closure.txt)
 
 ## 2026-11-26：索引关系 hop、具名通路、步数索引形状
 提交 `9ec3d06`、`3e3a312`。`MSTNF/algorithms/` 新增模块：`MSTNFIndexedRunMWE`、`MSTNFNamedPassageMWE`、`MSTNFIndexedRelationalHopMWE`、`MSTNFModelRunPassageMWE`、`MSTNFIndexedStepShapeMWE`、`MSTNFIndexedLegacyMWE`。
