@@ -2,6 +2,11 @@
 
 Every publication of this repository, newest first. Dates are UTC; each entry names its commits on `main`. Claims refer to `evidence/CLAIMS.json`.
 
+## 2026-12-11 — Layer 3 instance theory
+
+Adds the instance contract, the instantiation and composition laws, and the laws for read traces, subscriptions, refusals and recovery.
+The [RCC replay](evidence/rcc/instance_intent_closure.txt) covers all 25 clauses across layers 1–3, including the seven generic instance clauses. The [instance audit](evidence/rcc/instance_axiom_audit.txt) checked 221 theorems and permits only `propext` and `Quot.sound`. RCC is pinned to `463031b4e885`.
+
 ## 2026-12-10: finite hypergraph layers 1 and 2
 One commit on `main`, the one that adds this entry. New modules in `MSTNF/Layers/` (52, imported as `MSTNF.Layers`) and `rcc-replay/`, which replays RCC's intent closure with RCC's modules pinned to upstream `463031b`.
 - Add the abstract hypergraph layer, with a checked logical identity contract and typed admission refusals.

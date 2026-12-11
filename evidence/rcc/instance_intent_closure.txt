@@ -1,0 +1,32 @@
+MSTNF source 6522ef11e7978c828d2462d87532c1e209be6913
+RCC upstream 463031b4e885ace84978d3e8bbeda08ae11f45c1
+./rcc-replay/RCC/EvidenceReplayability.lean: OK
+./rcc-replay/RCC/FacetSnapshot.lean: OK
+./rcc-replay/RCC/GoalAdequacy.lean: OK
+./rcc-replay/RCC/IntentSnapshotBinding.lean: OK
+./rcc-replay/RCC/LICENSE: OK
+./rcc-replay/RCC/NOTICE: OK
+./rcc-replay/RCC/SupportClosure.lean: OK
+./rcc-replay/RCC/UPSTREAM: OK
+Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)
+Checking RCC.GoalAdequacy
+Checking RCC.FacetSnapshot
+Checking RCC.EvidenceReplayability
+Checking RCC.SupportClosure
+Checking RCC.IntentSnapshotBinding
+Checking LayerIntentClosure
+Checking InstanceIntentClosure
+Checking InstanceConformanceControl
+'MSTNF.LayerIntentClosure.layer1_closed' depends on axioms: [propext, Quot.sound]
+'MSTNF.LayerIntentClosure.layer2_closed' depends on axioms: [propext, Quot.sound]
+'MSTNF.LayerIntentClosure.layers_closed' depends on axioms: [propext, Quot.sound]
+'MSTNF.LayerIntentClosure.withheld_certificate_refused' depends on axioms: [propext, Quot.sound]
+'MSTNF.LayerIntentClosure.mandatory_iff_semantic_clause' depends on axioms: [propext]
+'MSTNF.LayerIntentClosure.mandatory_certificate_cannot_be_withheld' depends on axioms: [propext, Quot.sound]
+RCC_INTENT_AXIOM_AUDIT_OK
+RCC_THEORY_OK layer1=5 layer2=13
+'MSTNF.InstanceIntentClosure.closure_iff_theory' depends on axioms: [propext, Quot.sound]
+'MSTNF.InstanceIntentClosure.generic_instance_theory_closed' depends on axioms: [propext, Quot.sound]
+'MSTNF.InstanceIntentClosure.mandatory_certificate_cannot_be_withheld' depends on axioms: [propext, Quot.sound]
+'MSTNF.InstanceIntentClosure.withheld_certificate_refused' depends on axioms: [propext, Quot.sound]
+RCC_INSTANCE_THEORY_OK layer3=7 controls=passed lower_layers=5+13

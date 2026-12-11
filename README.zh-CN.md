@@ -80,7 +80,11 @@ max-plus，以及有限标记的溯源半环。单前提的前驱规则给出 ma
 
 这些接口接受有限的逻辑输入及其证明前提。字节存储、运行来源和项目实际
 输入的正确性由对应项目实例说明。分层定理的审计记录见
-`evidence/layer_check.txt`。
+`evidence/rcc/instance_axiom_audit.txt`。
+
+第 3 层定义通用实例契约。绑定将实例声明的输入关联到共享的超图和不动点求值。
+Lean 证明了生产者一致性、跨实例复合、依据实际读取刷新订阅，以及具名拒绝与恢复的定律。
+RCC 闭合证书存在，当且仅当 7 项实例条款全部成立。各项目提供自己的解释、绑定证明和一致性证据。
 
 *Intents* 中登记的每一条陈述，都对应本仓库里的一条 Lean 4 定理（`evidence/claims_check.txt`）；公理和适用范围见 *Intents* 和 *What this does NOT claim*。完整的论证、每一条定理名，以及怀疑者会问的问题，见 [`docs/RATIONALE.md`](docs/RATIONALE.md)（中文：[`docs/RATIONALE.zh-CN.md`](docs/RATIONALE.zh-CN.md)）。
 
@@ -102,13 +106,13 @@ MST-NF 用四个结构角色来描述一个决策系统：商 **q**、准入谓�
 ## 信任边界
 
 * **工具链：**`leanprover/lean4:v4.14.0` 与 Mathlib `v4.14.0`（rev `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`，固定在 `lake-manifest.json` 中）。`MSTNFDefsPred` 不导入任何东西。
-* **公理画像**（`scripts/AxiomAudit.lean` 覆盖该次审计所列的全部 2668 条定理，`evidence/axiom_audit.txt`）：没有用户 `axiom` 声明，没有 `sorry`，没有 `native_decide`（`Lean.ofReduceBool`）；1503 条定理不使用任何公理，530 条使用 `propext`，548 条使用 `propext` 和 `Quot.sound`，40 条使用 `Quot.sound`，**47 条使用 `Classical.choice`**（44 条同时使用 `propext` 和 `Quot.sound`，2 条单独使用，1 条同时使用 `Quot.sound`）；组合、hop、递归、资源充分性、关系 hop、前向/反向、运行时精化、观察序、索引运行与有限超图分层模块都不使用 `Classical.choice`（`evidence/axiom_audit.txt`）。
+* **公理画像**（`scripts/AxiomAudit.lean`，`evidence/axiom_audit.txt`）覆盖 2780 条定理。用户公理、`sorry` 定理和 `native_decide` 定理均为零。1555 条定理不使用公理，577 条使用 `propext`，561 条使用 `propext` 与 `Quot.sound`，40 条使用 `Quot.sound`，**47 条使用 `Classical.choice`**（44 条同时使用 `propext` 与 `Quot.sound`，2 条单独使用，1 条同时使用 `Quot.sound`）。
 * **`native_decide`：**本仓库中没有。`MSTNFConcreteAbstractEquivMWE` 的开发源码最初对三条桥接定理使用 `native_decide`；开发仓库现已改用 `decide`，因此由内核检查，陈述不变（`evidence/native_decide.txt`）。
 * **内核复核**（`evidence/`）：
   * `lean4checker`（标签 `v4.14.0`，提交 `bee437b`）把 1.0 版的这 27 个模块的每个常量重放到全新环境中，使用 Lean 内核：**27/27 通过**（`evidence/kernel_replay_per_module.txt`）。此后加入的模块（`MSTNF/r2/`、`MSTNFFiniteInstanceMWE`、组合、hop、递归、资源充分性、关系 hop、前向/反向、运行时精化、观察序与索引运行模块）由构建时的 Lean 内核检查（`lake build`，或 `evidence/build.txt` 记录的逐模块编译），不在这些重放中，也不在 Nanoda 的导出中。对 `MSTNFConcreteAbstractEquivMWE`、`MSTNFT1BridgeClosureMWE`、`MSTNF3Form4FormEquivMWE` 的 `--fresh` 重放（把它导入的全部常量，包括 Mathlib，重放到空环境中）退出码为 0。 对 `MSTNF3FormOmegaForcedProbeMWE`（它导入整个 `Mathlib.Tactic`）的 `--fresh` 重放因内核确定性超时（kernel deterministic timeout）而中止；这是资源上限，不是类型错误，对该模块的逐模块重放与 Nanoda 检查均通过。 它使用的是*同一个*内核；它能发现环境篡改和不可重放的声明，但它不是第二个内核。
   * **Nanoda**（`nanoda_lib` `v0.3.2`，提交 `66cca78`）是独立的 Rust 内核实现，它检查这 27 个模块的 1077 个定理和定义常量及其全部依赖的导出：**`Checked 3908 declarations with no errors`**（无错误），只允许 `propext`、`Classical.choice`、`Quot.sound`（`evidence/nanoda/`）。导出器是 `lean4export`（格式 2.0.0），带一个小补丁（限定 `HashMap`）以便在 Lean 4.14.0 上编译。
   * 反例对照：较早版本的 `MSTNFConcreteAbstractEquivMWE`（含 `native_decide`）被两个工具拒绝（`lean4checker`：`unknown declaration …_nativeDecide_1`；Nanoda：`unpermitted axiom "Lean.ofReduceBool"`）。
-* **分层定理审计**（`scripts/LayersAudit.lean`、`evidence/layer_check.txt`）覆盖 `MSTNF.Layers` 下定义的全部定理，允许的公理为 `propext` 和 `Quot.sound`。
+* **分层定理审计**（`scripts/LayersAudit.lean`，`evidence/rcc/instance_axiom_audit.txt`）覆盖 57 个模块和 1327 条定理。该回执还记录了对通用实例及回放模块中 221 条定理的专项审计。两项审计只允许 `propext` 与 `Quot.sound`。
 * **断言闸门**（`evidence/CLAIMS.json`，`evidence/rcc/claims_*`）：注册表列出 README 与 `docs/RATIONALE.md`（英文和中文）中陈述性质的句子及其引用的定理；检查程序确认每条被引用的定理都存在于本仓库，且陈述哈希与允许的公理与记录一致。它不检查句子是否不超出其定理；那一评审记录在 `evidence/audit/`。RCC 可执行程序对该断言图的结果是 **Closed**。对每条断言与其定理的独立评审记录在 `evidence/audit/`。RCC 运行与该评审覆盖 1.0 版的断言（C01–C25）；之后的断言（C26–C49）由 `scripts/ClaimsCheck.lean` 检查（`evidence/claims_check.txt`）。
 * **对 intents 的 RCC 闭合判定**（`evidence/rcc/`）：这些 intents 还在"intent 定理 → 假设 → 生产者"的义务图上运行过 RCC 可执行程序。非空洞读法（存在一个生产者表明假设可满足）：**11/11 Closed**。严格读法（生产者必须是泛型的）：**7 个 Closed，4 个 Await**。
 
@@ -129,7 +133,7 @@ MST-NF 用四个结构角色来描述一个决策系统：商 **q**、准入谓�
 * **关系化、前向/反向、运行时精化与观察序的定律都是关于 `ExecModel` 的通用定律。**没有证明任何具体翻译器、观察映射或仪表实现满足它们；前向/反向结果是结果层面的陈述，并不构造 small-step 反向模拟；`runtimePoint`、`refusalPoint` 与 `Run` 读数是该接口形状的有限见证，不是编译器集成测试。
 * **索引 hop 与通路定律是契约，不是某个编译器实例。**没有证明任何具体程序、fuel 上界或预算族满足它们；`stepBound`、`singletonRelation`、`selectRaw` 与族视图是声明接口上的适配器，`stepShape_iff_runRefines` 是精确的量词适配器，不是关于某个具体编译器的证明。
 * **应用不在范围内**（市场结构、缠论、DeFi、CRT/IET 接缝模块、自动生长），较早的 pre-NF 表述也不在范围内。
-* **`closure_claim = 0`。**这里没有任何内容说 MST-NF 或基于它构建的任何系统是"闭合的"。
+* **整体理论的 `closure_claim = 0`。** RCC 回放覆盖所列的分层条款。各项目证明自身实例的一致性。
 
 ## 复现
 
@@ -150,8 +154,8 @@ sha256sum -c MANIFEST.sha256      # 内容寻址清单
 
 （在某些 macOS 版本上，编译好的 `lake exe cache get` / `lean4checker` 二进制会在 `dyld` 中中止；可以解释执行，例如 `lake env lean --run lean4checker/Main.lean <模块>`。）
 
+三层 RCC 条款的回放命令见[证据说明](evidence/README.md#replay-the-layer-obligations)。
+
 ## 更新日志
 
-未发布条目记录有限超图分层理论。
-
-每一次发布都记录在 `CHANGELOG.zh-CN.md`（英文：`CHANGELOG.md`），按时间倒序，注明提交和声明。最近一次，2026-12-10：有限超图分层，第 1 层（逻辑超图、准入与有类型的拒绝）和第 2 层（半环不动点、经过检查的布尔证书与更新），`MSTNF.Layers` 下 1152 条定理，RCC 意图闭合覆盖其第 1 层 5 条、第 2 层 13 条条款。
+每次发布均见 `CHANGELOG.zh-CN.md`（英文为 `CHANGELOG.md`）。2026-12-11 版加入通用实例理论。[RCC 回放](evidence/rcc/instance_intent_closure.txt)覆盖第 1 层 5 项、第 2 层 13 项和第 3 层 7 项条款。

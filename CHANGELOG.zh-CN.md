@@ -2,6 +2,11 @@
 
 本仓库的每一次发布，按时间倒序。日期为 UTC；每条注明它在 `main` 上的提交。声明编号见 `evidence/CLAIMS.json`。
 
+## 2026-12-11 · 第 3 层实例理论
+
+加入实例契约、实例化与复合定律，以及读取轨迹、订阅、具名拒绝和恢复的定律。
+[RCC 回放](evidence/rcc/instance_intent_closure.txt)覆盖三层共 25 项条款，其中 7 项属于通用实例理论。[实例审计](evidence/rcc/instance_axiom_audit.txt)检查了 221 条定理，只允许 `propext` 与 `Quot.sound`。RCC 固定在 `463031b4e885`。
+
 ## 2026-12-10：有限超图第 1、2 层
 `main` 上一个提交，即加入本条的那一个。`MSTNF/Layers/` 新增 52 个模块（以 `MSTNF.Layers` 导入），以及 `rcc-replay/`：它重放 RCC 的意图闭合，RCC 的模块固定在上游 `463031b`。
 - 加入抽象超图层，提供可检查的逻辑身份契约和有类型的准入拒绝。

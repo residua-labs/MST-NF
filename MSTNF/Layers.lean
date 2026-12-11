@@ -48,7 +48,10 @@ import MSTNF.Layers.Graph.GraphConstructionExecModel
 import MSTNF.Layers.Graph.GraphEvaluationExecModel
 import MSTNF.Layers.Graph.GraphProvenanceExecModel
 import MSTNF.Layers.Graph.GraphConstructionEvaluation
+import MSTNF.Layers.Instances.Interpretation
+import MSTNF.Layers.Instances.Cutoff
 
 /-!
-Finite hypergraph admission and ground-semiring fixed-point theory.
+Finite hypergraph admission, ground-semiring fixed points, and interpretation
+of project instances through the shared theory.
 -/

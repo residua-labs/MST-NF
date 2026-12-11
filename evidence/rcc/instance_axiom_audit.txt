@@ -1,0 +1,8 @@
+MSTNF source 6522ef11e7978c828d2462d87532c1e209be6913
+LAYER_AXIOM_AUDIT_OK modules=57 theorems=1327
+INSTANCE_AXIOM_MODULE_OK module=MSTNF.Layers.Instances.Algebra theorems=13
+INSTANCE_AXIOM_MODULE_OK module=MSTNF.Layers.Instances.Interpretation theorems=110
+INSTANCE_AXIOM_MODULE_OK module=MSTNF.Layers.Instances.Cutoff theorems=24
+INSTANCE_AXIOM_MODULE_OK module=InstanceIntentClosure theorems=38
+INSTANCE_AXIOM_MODULE_OK module=InstanceConformanceControl theorems=36
+INSTANCE_AXIOM_AUDIT_OK modules=5 allowed=propext,Quot.sound

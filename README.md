@@ -89,7 +89,14 @@ merges.
 The interfaces take finite logical inputs and their proof hypotheses.
 Accounts of stored bytes, execution provenance, and correctness of a
 project's own inputs belong to that project's instance. The layer theorems
-have a separate audit in `evidence/layer_check.txt`.
+have a separate audit in `evidence/rcc/instance_axiom_audit.txt`.
+
+Layer 3 defines a generic instance contract. A binding relates its declared
+inputs to the shared graph and fixed-point evaluators. Lean proves producer
+conformance, composition between instances, refresh of subscriptions from actual
+reads, and the laws for named refusals and recovery. An RCC closure packet
+exists exactly when the seven instance clauses hold. Each project supplies
+its own interpretation, binding proof and conformance evidence.
 
 Each statement registered under *Intents* resolves to a Lean 4 theorem in this repository (`evidence/claims_check.txt`); axioms and scope are under *Intents* and *What this does NOT claim*. The full argument, with every theorem named and the questions a skeptic would ask, is in [`docs/RATIONALE.md`](docs/RATIONALE.md).
 
@@ -208,13 +215,13 @@ Source: `evidence/intent_axioms.txt` (`lake env lean scripts/PrintAxioms.lean`) 
 ## Trust boundary
 
 * **Toolchain:** `leanprover/lean4:v4.14.0` and Mathlib `v4.14.0` (rev `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`, pinned in `lake-manifest.json`). `MSTNFDefsPred` imports nothing.
-* **Axiom profile** (`scripts/AxiomAudit.lean` over all 2668 theorems in the recorded audit, `evidence/axiom_audit.txt`): no user `axiom` declaration, no `sorry`, no `native_decide` (`Lean.ofReduceBool`); 1503 theorems use no axiom, 530 use `propext`, 548 use `propext` and `Quot.sound`, 40 use `Quot.sound`, and **47 use `Classical.choice`** (44 with `propext` and `Quot.sound`, 2 alone, 1 with `Quot.sound`); none of the composition, hop, recursion, resource-adequacy, relational-hop, forward/backward, runtime-refinement, observation, indexed-run or finite hypergraph layer modules uses `Classical.choice` (`evidence/axiom_audit.txt`).
+* **Axiom profile** (`scripts/AxiomAudit.lean`, `evidence/axiom_audit.txt`) covers 2780 theorems. It finds zero user axioms, `sorry` theorems or `native_decide` theorems. 1555 theorems use no axiom, 577 use `propext`, 561 use `propext` and `Quot.sound`, 40 use `Quot.sound`, and **47 use `Classical.choice`** (44 with `propext` and `Quot.sound`, 2 alone, 1 with `Quot.sound`).
 * **`native_decide`:** none in this repository. The development source of `MSTNFConcreteAbstractEquivMWE` originally used `native_decide` for three bridge theorems; the development repository now uses `decide`, so the kernel checks them, statements unchanged (`evidence/native_decide.txt`).
 * **Kernel re-checks** (`evidence/`):
   * `lean4checker` (tag `v4.14.0`, commit `bee437b`) replays every constant of each of the 27 modules of release 1.0 into a fresh environment with the Lean kernel: **27/27 pass** (`evidence/kernel_replay_per_module.txt`). The modules added since then (`MSTNF/r2/`, `MSTNFFiniteInstanceMWE`, the composition, hop, recursion, resource-adequacy, relational-hop, forward/backward, runtime-refinement, observation and indexed-run modules) are checked by the Lean kernel when built (`lake build`, or the per-module compilation recorded in `evidence/build.txt`) and are not in these replays or in the Nanoda export. `--fresh` replays (all imported constants, Mathlib included, into an empty environment) of `MSTNFConcreteAbstractEquivMWE`, `MSTNFT1BridgeClosureMWE`, `MSTNF3Form4FormEquivMWE` exit 0. The `--fresh` replay of `MSTNF3FormOmegaForcedProbeMWE` (which imports all of `Mathlib.Tactic`) aborts with a kernel deterministic timeout, a resource limit and not a type error; the per-module replay and the Nanoda check of that module pass. This uses the *same* kernel; it detects environment tampering and non-replayable declarations, it is not a second kernel.
   * **Nanoda** (`nanoda_lib` `v0.3.2`, commit `66cca78`), an independent Rust implementation of the kernel, checks an export of the 1077 theorem and definition constants of the 27 modules and all their dependencies: **`Checked 3908 declarations with no errors`**, with only `propext`, `Classical.choice`, `Quot.sound` permitted (`evidence/nanoda/`). The exporter is `lean4export` (format 2.0.0) with a small patch (qualifying `HashMap`) to compile on Lean 4.14.0.
   * Negative control: the earlier version of `MSTNFConcreteAbstractEquivMWE` (with `native_decide`) is rejected by both tools (`lean4checker`: `unknown declaration …_nativeDecide_1`; Nanoda: `unpermitted axiom "Lean.ofReduceBool"`).
-* **Layer audit** (`scripts/LayersAudit.lean`, `evidence/layer_check.txt`) covers every theorem defined under `MSTNF.Layers` and permits only `propext` and `Quot.sound`.
+* **Layer audit** (`scripts/LayersAudit.lean`, `evidence/rcc/instance_axiom_audit.txt`) covers 1327 theorems in 57 modules. The same receipt records the separate audit of 221 theorems in the generic instance and replay modules. Both audits allow only `propext` and `Quot.sound`.
 * **Claims gate** (`evidence/CLAIMS.json`, `evidence/rcc/claims_*`): the registry lists the property sentences of the README and `docs/RATIONALE.md` (English and Chinese) with the theorem each cites, and the checker confirms that every cited theorem exists here with the recorded statement hash and allowed axioms. It does not check that a sentence says no more than its theorem; that review is in `evidence/audit/`. The RCC executable returns **Closed** on the claims graph. An independent review of each claim against its theorem is recorded in `evidence/audit/`. The RCC run and that review cover the claims of release 1.0 (C01–C25); later claims (C26–C49) are checked by `scripts/ClaimsCheck.lean` (`evidence/claims_check.txt`).
 * **RCC closure verdicts on the intents** (`evidence/rcc/`): the intents were also run through the RCC executable over the obligation graph *intent theorem → hypotheses → producers*. Non-vacuity reading (a producer showing the hypothesis is satisfiable): **11/11 Closed**. Strict reading (a producer must be generic): **7 Closed, 4 Await**.
 
@@ -235,7 +242,7 @@ Source: `evidence/intent_axioms.txt` (`lake env lean scripts/PrintAxioms.lean`) 
 * **The relational, forward/backward, runtime-refinement and observation laws are generic over `ExecModel`.** No concrete translator, observation map or instrumentation is shown to satisfy them; the forward/backward results are outcome-level statements, not a small-step backward-simulation construction; `runtimePoint`, `refusalPoint` and the `Run` readings are finite witnesses of the interface, not compiler integration tests.
 * **The indexed-hop and passage laws are contracts, not a compiler instance.** No concrete program, fuel bound or budget family is shown to satisfy them; `stepBound`, `singletonRelation`, `selectRaw` and the family views are adapters over the declared interfaces, and `stepShape_iff_runRefines` is an exact quantifier adapter, not a proof about a specific compiler.
 * **Applications are out of scope** (market-structure, Chanlun, DeFi, CRT/IET seam modules, auto-growth) as are earlier pre-NF formulations.
-* **`closure_claim = 0`.** Nothing here says MST-NF, or any system built on it, is closed.
+* **`closure_claim = 0` for the theory as a whole.** The RCC verdict covers the listed layer clauses. Each project proves conformance for its own instance.
 
 ## Reproduce
 
@@ -256,9 +263,11 @@ sha256sum -c MANIFEST.sha256      # content-addressed manifest
 
 (On some macOS versions the compiled `lake exe cache get` / `lean4checker` binaries abort in `dyld`; run them interpreted, e.g. `lake env lean --run lean4checker/Main.lean <module>`.)
 
+Replay the three layers' RCC checks using the commands in [Evidence](evidence/README.md#replay-the-layer-obligations).
+
 ## Changelog
 
-Every publication is listed in `CHANGELOG.md` (Chinese: `CHANGELOG.zh-CN.md`), newest first, with its commits and claims. Latest, 2026-12-10: the finite hypergraph layers, layer 1 (logical hypergraphs, admission and typed refusals) and layer 2 (semiring fixed points, checked Boolean certificates and updates), 1152 theorems under `MSTNF.Layers`, with an RCC intent closure over their 5 layer-1 and 13 layer-2 clauses.
+Every publication is listed in `CHANGELOG.md` (Chinese `CHANGELOG.zh-CN.md`). The 2026-12-11 publication adds the generic instance theory. The [RCC replay](evidence/rcc/instance_intent_closure.txt) covers 5 layer-1, 13 layer-2 and 7 layer-3 clauses.
 
 ## Provenance
 
