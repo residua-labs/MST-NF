@@ -2,6 +2,12 @@
 
 本仓库的每一次发布，按时间倒序。日期为 UTC；每条注明它在 `main` 上的提交。声明编号见 `evidence/CLAIMS.json`。
 
+## 2026-12-15 · 许可证声明
+
+### 变更
+
+- 仓库仍为 Apache-2.0（LICENSE）。第三方声明见 NOTICES.md。NOTICE 在 cedar-spec 的 Apache-2.0 声明下加入 Copyright Cedar Contributors，并把 evidence/nanoda/lean4export_414.patch 标为 leanprover/lean4export 的 Apache-2.0 材料。evidence/rcc/GraphGeneric.lean.txt、evidence/rcc/Inst.lean.txt 与 evidence/rcc/InstJson.lean.txt 标明为 Residua Labs 自己的作品，采用 Apache-2.0。定理和证明没有改动。
+
 ## 2026-12-11 · 第 3 层实例理论
 
 ### 新增

@@ -288,4 +288,4 @@ Sources are the development repository at the commits recorded in `provenance/SO
 
 ## License
 
-Apache-2.0. See `LICENSE` and `NOTICE`.
+The repository is licensed under Apache-2.0 (LICENSE), with third-party notices in NOTICES.md.

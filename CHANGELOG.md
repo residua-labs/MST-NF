@@ -2,6 +2,12 @@
 
 Every publication of this repository, newest first. Dates are UTC; each entry names its commits on `main`. Claims refer to `evidence/CLAIMS.json`.
 
+## 2026-12-15 · Licence notices
+
+### Changed
+
+- The repository stays Apache-2.0 (LICENSE). Third-party notices are in NOTICES.md. NOTICE adds Copyright Cedar Contributors under the cedar-spec Apache-2.0 notice, and attributes evidence/nanoda/lean4export_414.patch to leanprover/lean4export under Apache-2.0. evidence/rcc/GraphGeneric.lean.txt, evidence/rcc/Inst.lean.txt, and evidence/rcc/InstJson.lean.txt are marked as Residua Labs' own work under Apache-2.0. No theorem or proof changed.
+
 ## 2026-12-11 · Layer 3 instance theory
 
 ### Added

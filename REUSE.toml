@@ -1,0 +1,11 @@
+version = 1
+
+# The repository is Apache-2.0 (LICENSE). evidence/rcc/GraphGeneric.lean.txt,
+# evidence/rcc/InstJson.lean.txt, and evidence/rcc/Inst.lean.txt are Residua
+# Labs' own work under Apache-2.0. They take the repository licence and have
+# no override. The repository NOTICE includes the line Copyright Cedar
+# Contributors under the cedar-spec Apache-2.0 notice.
+# evidence/nanoda/lean4export_414.patch is copied from leanprover/lean4export
+# and keeps that project's Apache-2.0 licence.
+
+# MSTNF/algorithms/MSTNFHopMWE.lean and MSTNF/algorithms/MSTNFHopComposeMWE.lean cite CompCert's forward_simulation and compose_forward_simulations as prior art for the proof shape; no CompCert text is in the repository; they are Residua Labs' own work under Apache-2.0.

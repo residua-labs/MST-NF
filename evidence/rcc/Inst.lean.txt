@@ -1,3 +1,7 @@
+-- Residua Labs' own work, under Apache-2.0.
+-- SPDX-License-Identifier: Apache-2.0
+-- SPDX-FileCopyrightText: Residua Labs
+
 import Data
 open Residua.RCC
 

@@ -110,7 +110,7 @@ MST-NF 用四个结构角色来描述一个决策系统：商 **q**、准入谓�
 
 ## 仓库内容、Intents、清单与许可
 
-"仓库内容"、"Intents"（定理表）、"来源"、"清单"和"许可"这几节只提供英文版，见 [README.md](README.md)。其余各节的中文翻译如下。
+"仓库内容"、"Intents"（定理表）、"来源"和"清单"这几节只提供英文版，见 [README.md](README.md)。其余各节的中文翻译如下。
 
 ## 信任边界
 
@@ -168,3 +168,7 @@ sha256sum -c MANIFEST.sha256      # 内容寻址清单
 ## 更新日志
 
 每次发布均见 `CHANGELOG.zh-CN.md`（英文为 `CHANGELOG.md`）。2026-12-11 版加入通用实例理论。[RCC 回放](evidence/rcc/instance_intent_closure.txt)覆盖第 1 层 5 项、第 2 层 13 项和第 3 层 7 项条款。
+
+## 许可
+
+仓库采用 Apache-2.0（LICENSE），第三方声明见 NOTICES.md。

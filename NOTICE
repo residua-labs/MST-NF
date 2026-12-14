@@ -6,3 +6,15 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 It depends on, but does not include, Mathlib
 (https://github.com/leanprover-community/mathlib4), licensed under the
 Apache License, Version 2.0.
+
+MSTNF/r2/CedarBridge.lean and MSTNF/r2/CedarDedup.lean derive from
+cedar-policy/cedar-spec (https://github.com/cedar-policy/cedar-spec)
+at fdbec74705a75109ac66e96c22b8431bec50cc33, under the Apache License,
+Version 2.0.
+
+Copyright Cedar Contributors
+
+evidence/nanoda/lean4export_414.patch is copied from leanprover/lean4export
+(https://github.com/leanprover/lean4export) at
+e6c7eafbb83cfad518b196164ee977f7f0ba3701, under the Apache License,
+Version 2.0.

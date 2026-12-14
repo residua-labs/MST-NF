@@ -1,6 +1,6 @@
 fde850d24186b6e99c8c0debd641fb3ab85198b109eb66f71a1fea02bd6ea1b3  ./.gitignore
-9a7d8bf44ab67d343f3407c44ce874487c144fe6d09585f5d5d8a2479f4821ff  ./CHANGELOG.md
-8a9050521960b4111dea2c3455863763dc401880c73a34140fe7d1bfd8341645  ./CHANGELOG.zh-CN.md
+5434c7f6a35e9fd1c99584ee8ebd34ec682a190c63827c653c8824330f925233  ./CHANGELOG.md
+a2356c3bb3268551443bc16690aa5fd7960b3a33d56385d708c60e2c187f693e  ./CHANGELOG.zh-CN.md
 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30  ./LICENSE
 cf8289708c7bc43583e6fe83d9afe74899fd726a82acc33127ed71d25751364c  ./MSTNF/Layers.lean
 464e81e3957c098c930c4336df297094d690b4ee3f6124b6dc56296b44b02309  ./MSTNF/Layers/Boolean/BooleanTable.lean
@@ -119,9 +119,9 @@ cd4753b5b5bfe177f8b5747da2256ee9338fa81d4d1b2a362a7a6008674ab06a  ./MSTNF/r2/Joi
 c170457d8f09aa379e87b1ff78c5cb5c42d1a92473fcf0b110d75e05e3c066ac  ./MSTNF/r2/PreKey.lean
 4864b8510248a29cdbeeb0365f27defcb1c59aeb5e995b8bfaf86c894227965e  ./MSTNF/r2/Reason.lean
 023be787760af3c67775892ffe449dbcf616df0f9fdbfd46e5d4b4109f04fe8d  ./MSTNFDefsPred/MSTNFDefsPredMWE.lean
-4d649a0ec25497a34b1edf1d199085532dca20b56e7a29ba46914f5ce992a818  ./NOTICE
-37afb21fa447a30eecc49b4ec5a25ae3a1163046cb53945224e656d66d612eaf  ./README.md
-2035bc6a30f205f1c8dfb5ad97386ce973938427a566f39ef82c594209e7198d  ./README.zh-CN.md
+295f5a553946c25fe541671f7219da339936a6ffe2048aa7a3fab1f7c6d36c51  ./NOTICE
+a29e6e70efd043ca79e9bf0740b47b2a7f9c665a75e0452c6fc9523311fc5194  ./README.md
+ccb40f36f573e76bbc747cd4faceda14f618ee88c5a1a4fccdb5f69b62f95bf1  ./README.zh-CN.md
 9f5841e545ae82217fdaf801b27617428a785607181040338b632bca9a74252a  ./audit/B2Audit.lean
 5f94cba631a360e89475d3f0888d2b40c897957924547593061b00df8acd5a5d  ./docs/CLAIMS_GATE_MECHANISM.md
 c33c4d8915f2ed9999d80db827bd531424db5c69531173bc09c99cc41ccb5dbc  ./docs/LAYERS.md
@@ -148,9 +148,9 @@ c33c984320967187f22c50eba1bcfe47229e6579d0abd4852e7180b106d17811  ./evidence/nan
 50dba64029114b716f61adf8f5f5ca06a092095f9c80e8a8929ac98b2a8c36cb  ./evidence/nanoda/nanoda_run.txt
 699bbc9f02fbd156c39ffa6348d62b7a0180110286dd769bca98f6a8e570fff9  ./evidence/nanoda/negative_control_native_decide.txt
 4d81cac223908187c7366299bcaab7f9a054faa242c2ba9821658f8f021af2c9  ./evidence/native_decide.txt
-6b899f2b60d4524c0c954f199aafc5346cb590bd4c0eca63e43597039aaa9f83  ./evidence/rcc/GraphGeneric.lean.txt
-a185cbf5eaec5761dff8a3d66ca0ec6971672d108faa41050c5f0b37f10df009  ./evidence/rcc/Inst.lean.txt
-c8fc77fceef7ec81686d72eb7b520fc291e4f69f22ac7eb4294028bfcc674c12  ./evidence/rcc/InstJson.lean.txt
+8de90a00d736542506a1f5cb84ada95ea23b50144653ac88238ddf1b07bc4b56  ./evidence/rcc/GraphGeneric.lean.txt
+792c15e1f8936a26e9bdfc894fc8dbd381768f0abbedb0710517b8e45b7039b8  ./evidence/rcc/Inst.lean.txt
+3765fc32730ff3a8a3f7457839b3be4a48366fd1cc31265e575351bf9c1ecb91  ./evidence/rcc/InstJson.lean.txt
 d7a2ad676bb81add5fd267178895f1655ac036314b4282da53592af8ffd2899c  ./evidence/rcc/claims_graph.json
 f2394f3a6adc4b1719794404481dd6a7a6e40c2c1f6048e46fe7a623c7c8dfe0  ./evidence/rcc/claims_verdict.txt
 3313b814644cf9d41916a5e3f2ddf1fbd37cd3e52e2ecf8a54794a074b7d3580  ./evidence/rcc/claims_verdict_negative_control_tampered.txt
@@ -193,3 +193,5 @@ df64db43d533d11f4098556243bfc7e982c37ee2b8cbd27c2fe14f568dfea71f  ./scripts/Prin
 9c9d66618adb488e51d0b6c82b80353a557d374be345a29b387d3be300d18d3f  ./scripts/R2ClaimsCheck.lean
 45169e95bdb560a4cc6a7b877cfe692784feef686c9c36e73cfe48dd9b2db4b7  ./scripts/modules.txt
 d0a071407ad77d06525ec4eb8a923e6391c3553dcc8cf9bc4a4c7727d1b81943  ./scripts/r2emit.txt
+af47f793d6d35899c0032676abef29c7afe46e508cda7836aa30546084b8ce9a  ./NOTICES.md
+de0e0189e77d9c49a2b38c5f0d8e90e6e8d533582d969459b22c04f56c3e42d2  ./REUSE.toml

@@ -1,6 +1,9 @@
 open Lean Meta Elab
 
--- Obligation-graph extractor (adapted from cc-riskexplorer extract/Graph.lean): theory theorems -> Prop hypotheses -> producer theorems.
+-- Obligation-graph extractor. Residua Labs' own work, under Apache-2.0.
+-- SPDX-License-Identifier: Apache-2.0
+-- SPDX-FileCopyrightText: Residua Labs
+-- theory theorems -> Prop hypotheses -> producer theorems.
 -- "theory" = any module outside Init/Std/Lean/Mathlib/Batteries/... . Seeds come from $SEEDS (comma-separated), output to $GRAPH_OUT.
 
 partial def stripForalls : Expr → Array Expr × Expr
