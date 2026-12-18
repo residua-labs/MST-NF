@@ -17,11 +17,12 @@ MST-NF 从一次决策的四种结构角色出发。有限超图把这些决策�
 
 ## 第 1 层 · 有限超图
 
-节点具备逻辑类和端口，并在满足模型条件且准入时拥有代表元。候选超边是从有序前提出现项到规则头部的准入规则，附带一个见证。准入检查规则、规则头部的类和见证的类。图保留准入边，并为被拒绝的候选边记录有类型的原因。`Carrier.checkLogicalIdentity_iff` 刻画逻辑身份检查，`mem_admissionCauses_iff` 刻画报告的拒绝原因。`graphEdgeExecModel_hasMSTNFProfile` 和 `graphConstructionModel_hasMSTNFProfile` 分别把边准入和整图构造归约到第 0 层。若准入图的逻辑身份与按逻辑键给出的权重一致，`LogicalCarrier.quotientWeightedRules_congr` 保证加权规则经商保持。
+节点具备逻辑类和端口，并在满足模型条件且准入时拥有代表元。候选超边是从有序前提出现项到规则头部的准入规则，附带一个见证。准入检查规则、规则头部的类和见证的类。图保留准入边，并为被拒绝的候选边记录有类型的原因。`Carrier.checkLogicalIdentity_iff` 刻画逻辑身份检查，`mem_admissionCauses_iff` 刻画报告的拒绝原因。`graphEdgeExecModel_hasMSTNFProfile` 和 `graphConstructionModel_hasMSTNFProfile` 分别把边准入和整图构造归约到第 0 层。若准入图的逻辑身份与按逻辑键给出的权重一致，`LogicalCarrier.quotientWeightedRules_congr` 保证加权规则经商保持。有限排列核精确枚举有限局部重标号，其字节序和有限最小元定律支撑图规范化。
 [图核心](../MSTNF/Layers/Graph/GraphLayerCore.lean) ·
 [边模型](../MSTNF/Layers/Graph/GraphExecModel.lean) ·
 [图模型](../MSTNF/Layers/Graph/GraphConstructionExecModel.lean) ·
-[加权商](../MSTNF/Layers/Graph/GraphWeightedQuotient.lean)
+[加权商](../MSTNF/Layers/Graph/GraphWeightedQuotient.lean) ·
+[有限排列](../MSTNF/Layers/Graph/FinitePermutation.lean)
 
 定律适用于具备所声明的身份条件和准入检查的有限逻辑输入。**5 项 RCC 条款**覆盖身份、准入、边模型、图模型和向加权规则的传递。
 [条款陈述](../rcc-replay/LayerIntentClosure.lean) ·
@@ -53,6 +54,9 @@ MST-NF 从一次决策的四种结构角色出发。有限超图把这些决策�
 [复合、订阅和状态](../MSTNF/Layers/Instances/Cutoff.lean) ·
 [闭合定理](../rcc-replay/InstanceIntentClosure.lean) ·
 [回放回执](../evidence/rcc/instance_intent_closure.txt)
+
+`MSTNF.Instances.RCCObligation` 是 RCC 的参考实例。其正义务图是第 1 层带见证超图；其语义判定是第 2 层布尔最小不动点中的成员关系，或一个命名的输入残余；带残留分支的固定 RCC 归一器就是生产器。该实例证明了同一输入上的受检生产器事实；植入的说谎、错误种子和遗漏候选生产器都会被拒绝。
+[RCC 义务实例](../MSTNF/Layers/Instances/RCCObligation.lean)
 
 ## 验证
 

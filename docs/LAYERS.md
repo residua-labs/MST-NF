@@ -39,11 +39,14 @@ The graph keeps admitted edges and records typed causes for refused candidates.
 `graphConstructionModel_hasMSTNFProfile` theorems reduce edge admission and graph
 construction to Layer 0. `LogicalCarrier.quotientWeightedRules_congr` preserves
 the weighted rules across the quotient when the admitted logical graph and
-key-indexed weights agree.
+key-indexed weights agree. The finite permutation kernel enumerates finite local
+relabelings exactly, and its byte order and finite-minimum laws support graph
+canonicalization.
 [Graph core](../MSTNF/Layers/Graph/GraphLayerCore.lean) ·
 [Edge model](../MSTNF/Layers/Graph/GraphExecModel.lean) ·
 [Graph model](../MSTNF/Layers/Graph/GraphConstructionExecModel.lean) ·
-[Weighted quotient](../MSTNF/Layers/Graph/GraphWeightedQuotient.lean)
+[Weighted quotient](../MSTNF/Layers/Graph/GraphWeightedQuotient.lean) ·
+[Finite permutation](../MSTNF/Layers/Graph/FinitePermutation.lean)
 
 These laws concern finite logical inputs with their declared identity and
 admission checks. The **5 RCC clauses** cover identity, admission, the edge and
@@ -109,6 +112,14 @@ establishes its own binding, producer conformance and adoption.
 [Composition, subscriptions and status](../MSTNF/Layers/Instances/Cutoff.lean) ·
 [Closure theorem](../rcc-replay/InstanceIntentClosure.lean) ·
 [Replay receipt](../evidence/rcc/instance_intent_closure.txt)
+
+`MSTNF.Instances.RCCObligation` is the reference RCC instance. Its positive
+obligation graph is a witnessed Layer-1 hypergraph, its semantic verdict is
+membership in the Layer-2 Boolean least fixed point or a named input residue,
+and the pinned residue-aware RCC normalizer is the producer. The instance
+proves the same-input checked producer fact; planted lying, wrong-seed and
+omitted-candidate producers are refused.
+[RCC obligation instance](../MSTNF/Layers/Instances/RCCObligation.lean)
 
 ## Verification
 
