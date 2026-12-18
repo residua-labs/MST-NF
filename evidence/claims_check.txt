@@ -491,3 +491,4 @@
 {"why":[],"ok":true,"definition":"NfCompose.nondegenerate","claim":"D:nondegenerate"}
 {"why":[],"ok":true,"definition":"NfCompose.AdequateWitness.unitLayer","claim":"D:unitLayer"}
 {"summary":true,"items_checked":492,"failures":0}
+exit=0

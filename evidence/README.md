@@ -19,7 +19,7 @@ Raw results behind the README. The files record the scope of each run. Nothing h
 | `native_decide.txt` | the list of `native_decide` theorems in scope (empty) |
 
 The current build, axiom audit, claims check and the two instance receipts
-were produced from the same clean source commit, `6522ef11e7978c828d2462d87532c1e209be6913`.
+were produced from the same clean source commit, `41f9e0697926ce639e8bee59078af772209b7e4f`.
 The release carries the same Lean source, package pins and claims registry.
 
 ## Replay the layer obligations

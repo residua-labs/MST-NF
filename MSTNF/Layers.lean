@@ -50,6 +50,15 @@ import MSTNF.Layers.Graph.GraphProvenanceExecModel
 import MSTNF.Layers.Graph.GraphConstructionEvaluation
 import MSTNF.Layers.Instances.Interpretation
 import MSTNF.Layers.Instances.Cutoff
+import MSTNF.Layers.Graph.ExceptComposition
+import MSTNF.Layers.Hyper.Authority
+import MSTNF.Layers.Hyper.Schedule
+import MSTNF.Layers.Hyper.Witnesses
+import MSTNF.Layers.Composition.GeneralJoinTree
+import MSTNF.Layers.Composition.IncrementalDAG
+import MSTNF.Layers.Composition.KeyedMerge
+import MSTNF.Layers.Instances.IncrementalDAG
+import MSTNF.Layers.Instances.RCCBridge
 
 /-!
 Finite hypergraph admission, ground-semiring fixed points, and interpretation

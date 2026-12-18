@@ -2,6 +2,26 @@
 
 本仓库的每一次发布，按时间倒序。日期为 UTC；每条注明它在 `main` 上的提交。声明编号见 `evidence/CLAIMS.json`。
 
+## 2026-12-16 · 复合与增量图定律
+
+- 增加一般连接树、调度和权限定律，以及通往 RCC 实例的桥接。
+- 增加增量求值一致性、重算锥范围和重算轨迹的依赖优先顺序。
+- 增加键控合并的回放分区、逐键冲突、规范插入顺序，以及 Q 一致日志重排下的九项语义观察定律。
+
+`closure_claim = 0`。本版在层模型上给出九字段定律。以下生产对应的进展决定了哪些结论可以移植到 Trellis。
+
+### 证据
+
+- 全仓构建通过。仓库公理审计覆盖 127 个模块和 3,068 条定理：无用户公理、无 `sorry`、无 `native_decide`，使用 `Classical.choice` 的定理仍为 47 条。断言检查的 492 个条目全部通过。[构建](evidence/build.txt) · [仓库审计](evidence/axiom_audit.txt) · [断言检查](evidence/claims_check.txt)
+- 分层定理审计覆盖 67 个模块和 1,713 条定理，只允许 `propext` 与 `Quot.sound`。RCC 回放对照 RCC `463031b4e885`，通过了第 1 层 5 项、第 2 层 13 项和第 3 层 7 项条款以及实例一致性对照用例。[回执](evidence/rcc/instance_axiom_audit.txt)
+- 12-11 的内核回放和 Nanoda 导出覆盖 1.0 版的 27 个模块，本次未对新增模块重跑；新增模块由 `lake build` 经 Lean 内核检查。
+
+### 普查剩余条目
+
+- `production_merge_semantic_state_eq_of_inputPerm_qConsistent`。Trellis 有原生相等性定理。实际成员归约、顺序归约、失效读取和准入时钟到层模型的逐字段对应尚未齐全。
+- `(cluster: 84 shortlisted)`。逐声明对照识别了可复用的库定律、层定律和 31 条生产器方程。该汇总行的归类仍待验收。
+- `(cluster: 118 shortlisted)`。逐声明对照识别了 15 条生产精化。回放分区覆盖其中一个边界，其余精化仍需生产读取和后续阶段的证据。
+
 ## 2026-12-15 · 许可证声明
 
 ### 变更

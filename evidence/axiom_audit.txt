@@ -1,4 +1,4 @@
-AUDIT modules=117 theorems=2780 defs=2339
+AUDIT modules=127 theorems=3068 defs=2616
 AUDIT classical_choice_theorems=47 [MSTNF.algorithms.MSTNFExecutionNoFifthRoleMWE::MSTNFExecutionNoFifthRoleMWE.Generic.roleRepresentation_iff_noDiagnostic,
  MSTNF.r2.CedarBridge::MSTNFR2.CedarBridge.cedar_bridge_bridged,
  MSTNF.r2.CedarBridge::MSTNFR2.CedarBridge.canonicalize_equiv,
@@ -50,9 +50,10 @@ AUDIT user_axioms=0 []
 AUDIT sorry_theorems=0 []
 AUDIT native_decide_theorems=0 []
 AUDIT axset [Classical.choice,Quot.sound,propext] : 44
-AUDIT axset [Quot.sound,propext] : 561
-AUDIT axset [propext] : 577
+AUDIT axset [propext] : 668
+AUDIT axset [Quot.sound,propext] : 632
 AUDIT axset [Classical.choice] : 2
-AUDIT axset [Quot.sound] : 40
-AUDIT axset [] : 1555
+AUDIT axset [Quot.sound] : 43
+AUDIT axset [] : 1678
 AUDIT axset [Classical.choice,Quot.sound] : 1
+exit=0

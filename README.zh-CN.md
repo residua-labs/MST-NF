@@ -115,13 +115,13 @@ MST-NF 用四个结构角色来描述一个决策系统：商 **q**、准入谓�
 ## 信任边界
 
 * **工具链：**`leanprover/lean4:v4.14.0` 与 Mathlib `v4.14.0`（rev `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`，固定在 `lake-manifest.json` 中）。`MSTNFDefsPred` 不导入任何东西。
-* **公理画像**（`scripts/AxiomAudit.lean`，`evidence/axiom_audit.txt`）覆盖 2780 条定理。用户公理、`sorry` 定理和 `native_decide` 定理均为零。1555 条定理不使用公理，577 条使用 `propext`，561 条使用 `propext` 与 `Quot.sound`，40 条使用 `Quot.sound`，**47 条使用 `Classical.choice`**（44 条同时使用 `propext` 与 `Quot.sound`，2 条单独使用，1 条同时使用 `Quot.sound`）。
+* **公理画像**（`scripts/AxiomAudit.lean`，`evidence/axiom_audit.txt`）覆盖 127 个模块中的 3068 条定理。用户公理、`sorry` 定理和 `native_decide` 定理均为零。1678 条定理不使用公理，668 条使用 `propext`，632 条使用 `propext` 与 `Quot.sound`，43 条使用 `Quot.sound`，**47 条使用 `Classical.choice`**（44 条同时使用 `propext` 与 `Quot.sound`，2 条单独使用，1 条同时使用 `Quot.sound`）。
 * **`native_decide`：**本仓库中没有。`MSTNFConcreteAbstractEquivMWE` 的开发源码最初对三条桥接定理使用 `native_decide`；开发仓库现已改用 `decide`，因此由内核检查，陈述不变（`evidence/native_decide.txt`）。
 * **内核复核**（`evidence/`）：
   * `lean4checker`（标签 `v4.14.0`，提交 `bee437b`）把 1.0 版的这 27 个模块的每个常量重放到全新环境中，使用 Lean 内核：**27/27 通过**（`evidence/kernel_replay_per_module.txt`）。此后加入的模块（`MSTNF/r2/`、`MSTNFFiniteInstanceMWE`、组合、hop、递归、资源充分性、关系 hop、前向/反向、运行时精化、观察序与索引运行模块）由构建时的 Lean 内核检查（`lake build`，或 `evidence/build.txt` 记录的逐模块编译），不在这些重放中，也不在 Nanoda 的导出中。对 `MSTNFConcreteAbstractEquivMWE`、`MSTNFT1BridgeClosureMWE`、`MSTNF3Form4FormEquivMWE` 的 `--fresh` 重放（把它导入的全部常量，包括 Mathlib，重放到空环境中）退出码为 0。 对 `MSTNF3FormOmegaForcedProbeMWE`（它导入整个 `Mathlib.Tactic`）的 `--fresh` 重放因内核确定性超时（kernel deterministic timeout）而中止；这是资源上限，不是类型错误，对该模块的逐模块重放与 Nanoda 检查均通过。 它使用的是*同一个*内核；它能发现环境篡改和不可重放的声明，但它不是第二个内核。
   * **Nanoda**（`nanoda_lib` `v0.3.2`，提交 `66cca78`）是独立的 Rust 内核实现，它检查这 27 个模块的 1077 个定理和定义常量及其全部依赖的导出：**`Checked 3908 declarations with no errors`**（无错误），只允许 `propext`、`Classical.choice`、`Quot.sound`（`evidence/nanoda/`）。导出器是 `lean4export`（格式 2.0.0），带一个小补丁（限定 `HashMap`）以便在 Lean 4.14.0 上编译。
   * 反例对照：较早版本的 `MSTNFConcreteAbstractEquivMWE`（含 `native_decide`）被两个工具拒绝（`lean4checker`：`unknown declaration …_nativeDecide_1`；Nanoda：`unpermitted axiom "Lean.ofReduceBool"`）。
-* **分层定理审计**（`scripts/LayersAudit.lean`，`evidence/rcc/instance_axiom_audit.txt`）覆盖 57 个模块和 1327 条定理。该回执还记录了对通用实例及回放模块中 221 条定理的专项审计。两项审计只允许 `propext` 与 `Quot.sound`。
+* **分层定理审计**（`scripts/LayersAudit.lean`，`evidence/rcc/instance_axiom_audit.txt`）覆盖 67 个模块和 1713 条定理。该回执还记录了对通用实例及回放模块中 221 条定理的专项审计。两项审计只允许 `propext` 与 `Quot.sound`。
 * **断言闸门**（`evidence/CLAIMS.json`，`evidence/rcc/claims_*`）：注册表列出 README 与 `docs/RATIONALE.md`（英文和中文）中陈述性质的句子及其引用的定理；检查程序确认每条被引用的定理都存在于本仓库，且陈述哈希与允许的公理与记录一致。它不检查句子是否不超出其定理；那一评审记录在 `evidence/audit/`。RCC 可执行程序对该断言图的结果是 **Closed**。对每条断言与其定理的独立评审记录在 `evidence/audit/`。RCC 运行与该评审覆盖 1.0 版的断言（C01–C25）；之后的断言（C26–C49）由 `scripts/ClaimsCheck.lean` 检查（`evidence/claims_check.txt`）。
 * **对 intents 的 RCC 闭合判定**（`evidence/rcc/`）：这些 intents 还在"intent 定理 → 假设 → 生产者"的义务图上运行过 RCC 可执行程序。非空洞读法（存在一个生产者表明假设可满足）：**11/11 Closed**。严格读法（生产者必须是泛型的）：**7 个 Closed，4 个 Await**。
 
@@ -167,7 +167,7 @@ sha256sum -c MANIFEST.sha256      # 内容寻址清单
 
 ## 更新日志
 
-每次发布均见 `CHANGELOG.zh-CN.md`（英文为 `CHANGELOG.md`）。2026-12-11 版加入通用实例理论。[RCC 回放](evidence/rcc/instance_intent_closure.txt)覆盖第 1 层 5 项、第 2 层 13 项和第 3 层 7 项条款。
+每次发布均见 `CHANGELOG.zh-CN.md`（英文为 `CHANGELOG.md`）。2026-12-16 版加入复合与增量图定律；2026-12-11 版加入了通用实例理论。[RCC 回放](evidence/rcc/instance_intent_closure.txt)覆盖第 1 层 5 项、第 2 层 13 项和第 3 层 7 项条款。
 
 ## 许可
 

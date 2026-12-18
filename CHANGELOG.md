@@ -2,6 +2,26 @@
 
 Every publication of this repository, newest first. Dates are UTC; each entry names its commits on `main`. Claims refer to `evidence/CLAIMS.json`.
 
+## 2026-12-16 · Composition and incremental graph laws
+
+- Add general join-tree laws, schedule and authority laws, and a bridge to RCC instances.
+- Add incremental evaluation parity, a bound on the recomputation cone, and dependency-first ordering of the recomputation trace.
+- Add keyed-merge laws for replay partitioning, per-key conflicts, canonical insertion order, and the nine semantic observations under permutation of a Q-consistent journal.
+
+`closure_claim = 0`. The nine-field result in this release is stated over the layer model. The production correspondence below determines which of its conclusions can be carried over to Trellis.
+
+### Evidence
+
+- The full build succeeded. The repository audit covered 127 modules and 3,068 theorems: no user axiom, no `sorry`, no `native_decide`, and 47 theorems use `Classical.choice` as before. All 492 claims check entries passed. [Build](evidence/build.txt) · [Repository audit](evidence/axiom_audit.txt) · [Claims](evidence/claims_check.txt)
+- The layer audit covered 67 modules and 1,713 theorems and allows only `propext` and `Quot.sound`. The RCC replay passed the 5 Layer 1, 13 Layer 2 and 7 Layer 3 clauses and the instance conformance controls against RCC `463031b4e885`. [Receipts](evidence/rcc/instance_axiom_audit.txt)
+- The kernel replay and Nanoda export of 12-11 cover the 27 modules of release 1.0 and are not re-run for the new modules; `lake build` checks them with the Lean kernel.
+
+### Remaining census rows
+
+- `production_merge_semantic_state_eq_of_inputPerm_qConsistent` — Trellis has a native equality theorem. The correspondence from the actual member and order reducers, invalidation reads, and admitted clock to the layer model still needs to cover every field.
+- `(cluster: 84 shortlisted)` — The declaration comparison identifies reusable library and layer laws and 31 producer equations. The grouped census row still awaits acceptance of that classification.
+- `(cluster: 118 shortlisted)` — The comparison identifies 15 production refinements. The replay partition covers one boundary. The remaining refinements need evidence for the production reads and continuations.
+
 ## 2026-12-15 · Licence notices
 
 ### Changed

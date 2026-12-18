@@ -103,4 +103,14 @@ MSTNF.Layers.Boolean.ScopedSelectedNegative
 MSTNF.Layers.Boolean.ComponentLaws
 MSTNF.Layers.Boolean.SupportProjection
 MSTNF.Layers.Boolean.ComponentIdentity
+MSTNF.Layers.Graph.ExceptComposition
+MSTNF.Layers.Hyper.Authority
+MSTNF.Layers.Hyper.Schedule
+MSTNF.Layers.Hyper.Witnesses
+MSTNF.Layers.Composition.GeneralJoinTree
+MSTNF.Layers.Composition.IncrementalDAG
+MSTNF.Layers.Composition.ReplayScan
+MSTNF.Layers.Composition.KeyedMerge
+MSTNF.Layers.Instances.IncrementalDAG
+MSTNF.Layers.Instances.RCCBridge
 MSTNF.Layers

@@ -113,9 +113,9 @@ establishes its own binding, producer conformance and adoption.
 ## Verification
 
 The release receipts bind the layer verification to MST-NF source
-`6522ef11e7978c828d2462d87532c1e209be6913`. The repository build succeeded, the
-axiom audit inspected 2,780 theorems in 117 modules, and the claims checker
-passed all 492 entries. The separate layer audit covered 1,327 theorems in 57
+`41f9e0697926ce639e8bee59078af772209b7e4f`. The repository build succeeded, the
+axiom audit inspected 3,068 theorems in 127 modules, and the claims checker
+passed all 492 entries. The separate layer audit covered 1,713 theorems in 67
 modules. The targeted instance and replay audit covered 221 theorems in five
 modules. Both scoped audits allow only `propext` and `Quot.sound`. The RCC replay
 checked the 5, 13 and 7 clauses and passed the instance conformance controls.

@@ -10,6 +10,11 @@ require "leanprover-community" / "mathlib" @ git "v4.14.0"
 lean_lib «MSTNFDefsPred» where
   roots := #[`MSTNFDefsPred.MSTNFDefsPredMWE]
 
+/-- The audited RCC normalizer used by the layer three bridge. -/
+lean_lib RCCReplay where
+  srcDir := "rcc-replay"
+  roots := #[`algorithms.ResiduaRCCFormalCore]
+
 /-- Everything else: set-form definitions, the bridge, and the theory. Module names follow the directory layout. -/
 @[default_target]
 lean_lib «MSTNF» where
